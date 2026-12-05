@@ -1,0 +1,4 @@
+platform/modules/slhdsa/README.md
+platform/modules/slhdsa/tests/slhdsa_vectors.h
+platform/modules/slhdsa/tests/slhdsa_verify_vectors.h
+platform/modules/slhdsa/tests/test_slhdsa.c
