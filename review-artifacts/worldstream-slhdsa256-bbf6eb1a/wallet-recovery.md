@@ -28,7 +28,7 @@ Backup requirements depend on the receiver’s key scheme. The ZIP describes a l
 
 ## Executed on Worldstream
 
-Nine distinct registered groups ran in five cold selections with zero cached, failed or skipped. The group receipts identify the full commands and separate the unselected groups. The following observations came from this host.
+Ten distinct registered groups ran in six cold selections with zero cached, failed or skipped. The group receipts identify the full commands and separate the unselected groups. The following observations came from this host.
 
 | Groups | Observed behavior |
 |---|---|
@@ -40,3 +40,5 @@ Nine distinct registered groups ran in five cold selections with zero cached, fa
 | `package_release_pq`, `ops_release_sign` | The package verifier checked its pinned package and dependency roots and signing domain. The hybrid release route accepted the expected pair pin and refused a single Ed25519 pin and a truncated SLH-DSA signature. These checks cover software-release authentication. |
 
 A confirmed, fee-paying Sapling-to-Ironwood migration and second-node agreement, followed by recognizing and spending the restored Ironwood balance, remain open. The next wallet engineering slice is recipient-owned note discovery from an authorized disposable recovery input on a public test chain, with the original wallet inaccessible to the restoration process. Full payment reproduction also needs Kimi’s exact spend candidate and positive transaction.
+
+The next registered group, `ironwood_pallas_agreement`, ran cold and passed, with zero skipped. Using an explicitly supplied public fixture incoming viewing key, the C recipient opened the archived action and a constructed 500,000,000-zatoshi note. Wrong key, `rho`, commitment, ciphertext and inconsistent ephemeral-key controls were refused. This establishes that a supplied viewing key can identify a note in this fixture. The remaining wallet integration must derive the correct incoming viewing capability from the documented backup, find the action in the public chain and report ownership, then demonstrate spend authorization separately. No production recovery key was used. [Registered recipient cases](https://github.com/z23c/z23/blob/555a156238c32acdde3ef82339c0dea43621bb95/tests/harness/src/test_ironwood_pallas_agreement.c#L179) · [Native fixture recovery](https://github.com/z23c/z23/blob/555a156238c32acdde3ef82339c0dea43621bb95/engine/services/src/ironwood_public_recipient.c#L69)

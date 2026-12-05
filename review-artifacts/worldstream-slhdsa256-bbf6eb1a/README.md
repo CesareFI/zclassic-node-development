@@ -46,4 +46,4 @@ sh "$P/rng-failure/run.sh" "$P/rng-failure"
 sh "$P/verify-mutations/run.sh" "$P/verify-mutations" "$P/verify-mutations/sigver-29-399.wire"
 ```
 
-Nine distinct registered wallet, Ironwood-note and release-policy groups also passed with zero cached, failed or skipped. The detailed observations, fixture limitations and next cold-restore operation are in `wallet-recovery.md`. The observed native worker status for this lane showed `resident=free`, reason `worker-lock-absent`, with zero queued or running units. The native pool was unmeasured. The work ran in the admitted active session and the local checkpoint is resumable. No unattended execution is claimed.
+Ten distinct registered wallet, Ironwood-note and release-policy groups also passed with zero cached, failed or skipped. The detailed observations, fixture limitations and next cold-restore operation are in `wallet-recovery.md`. The observed native worker status for this lane showed `resident=free`, reason `worker-lock-absent`, with zero queued or running units. The native pool was unmeasured. The work ran in the admitted active session and the local checkpoint is resumable. No unattended execution is claimed.

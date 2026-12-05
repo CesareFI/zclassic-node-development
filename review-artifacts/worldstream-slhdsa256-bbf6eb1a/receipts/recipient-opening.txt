@@ -1,0 +1,6 @@
+make -j4 t-fast-exact ONLY=ironwood_pallas_agreement T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:50:32Z
+2026-12-05T12:50:45Z
+==================== test_ironwood_pallas_agreement (PASS, 2.446s) ====================
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=1 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/1 groups failed, 0 skipped (2.4s wall, 4 workers) [--exact filtered]
