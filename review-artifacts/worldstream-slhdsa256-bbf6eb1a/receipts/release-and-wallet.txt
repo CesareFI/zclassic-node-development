@@ -1,0 +1,26 @@
+make -j4 t-fast-exact ONLY=package_release_pq,ops_release_sign,simnet_wallet_import_backup T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:25:46Z
+2026-12-05T12:37:00Z
+==================== test_simnet_wallet_import_backup (PASS, 2.084s) ====================
+  wallet2: wallet_rescan finds A's funding output... OK
+  wallet2: getbalance reports A's full balance... OK
+  wallet2: sendtoaddress builds+signs+broadcasts the spend... OK
+  wallet2: broadcast tx is present in the mempool... OK
+  mine: apply the confirmed spend to the coins view... OK
+  recipient received the spent funds... OK
+test flat cleanup unlink failed: Is a directory
+test flat cleanup rmdir failed: Directory not empty
+  part2: explicit restore lifecycle decrypts and merges backup... OK
+  part2: restored balance matches the original... OK
+  part2: restored encrypted key and wrapped DEK recover... OK
+  part2: wrong passphrase is rejected (AEAD tag mismatch)... OK
+  part2: wrong-passphrase decrypt leaves no partial file... OK
+==================== test_package_release_pq (PASS, 3.751s) ====================
+==================== test_ops_release_sign (PASS, 7.046s) ====================
+ops_release_sign: zcode release verify accepts the doc under the pair pin, root and require_pq... OK
+ops_release_sign: an Ed25519-only pin never accepts the v2 doc... OK
+ops_release_sign: truncated SLH-DSA signature refused... OK
+ops_release_sign: a commit not on origin/main is RELEASE_NOT_LANDED... OK
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=3 groups_cached=0 groups_gated=1765 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/3 groups failed, 0 skipped (7.0s wall, 4 workers) [--exact filtered]
+Additional harness warning during the public send: pending expiry record could not be written. The code retained it in memory for retry. This run observed the subsequent spend in the fixture; it did not test a restart during that interval.

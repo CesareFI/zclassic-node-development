@@ -1,0 +1,10 @@
+make -j4 t-fast-exact ONLY=wallet_rescan_coverage,wallet_summary_history T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:46:14Z
+2026-12-05T12:46:29Z
+==================== test_wallet_rescan_coverage (PASS, 5.411s) ====================
+wallet_rescan_coverage: decode independent Release2 fixture... OK
+wallet_rescan_coverage: Release2 public frame persists and reopens... OK
+wallet_rescan_coverage: Release2 scan persists the checked public frame... OK
+==================== test_wallet_summary_history (PASS, 3.210s) ====================
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=2 groups_cached=0 groups_gated=1766 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/2 groups failed, 0 skipped (5.4s wall, 4 workers) [--exact filtered]

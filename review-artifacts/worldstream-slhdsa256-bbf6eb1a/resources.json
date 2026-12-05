@@ -61,5 +61,12 @@
     "unused_bytes_before_overhead": 3936,
     "interpretation": "Byte arithmetic only. Not a measurement of accepted transactions, block capacity, relay fees, signature batching or node throughput."
   },
-  "limitations": "Whole-process RSS includes the loader and test buffers. One sample per mode; no cross-host comparison, stack-specific bound, constant-time audit or certification."
+  "limitations": "Whole-process RSS includes the loader and test buffers. One sample per mode; no cross-host comparison, stack-specific bound, constant-time audit or certification.",
+  "recorded_private_cap_example": {
+    "source": "docs/work/IRONWOOD_TESTNET.md at 555a156238c32acdde3ef82339c0dea43621bb95, cap-active private branch",
+    "budget_bytes": 200000,
+    "max_raw_256s_signatures_before_overhead": 6,
+    "remaining_bytes_before_overhead": 21248,
+    "measurement": "Wire-size arithmetic. Node framing, proofs, fees, validation and usable capacity need the actual spend candidate."
+  }
 }

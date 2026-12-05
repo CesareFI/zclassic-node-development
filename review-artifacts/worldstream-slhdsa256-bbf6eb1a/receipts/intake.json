@@ -1,0 +1,6 @@
+{
+  "result_note": {"observed_utc":"2026-12-05T12:14:46.601697Z", "bytes":1421,"sha256":"e26829469ed09b0904731b64061c3a0a459e4aa3ccafc1d259926284fbeacb04"},
+  "review_patch": {"observed_utc":"2026-12-05T12:46:44.971716Z", "bytes":274154,"sha256":"0d03b0243a0f68f543275215fb2a09f84a7d1c45c2c159f2d52adef5d7d20410"},
+  "observation":"Both objects were read back by the established intake owner. Kimi worker acknowledgement unobserved.",
+  "native_note":{"seq":9,"ref":"bbf6eb1aea94ff30f57880fb487204e7b267bc51","delivery":"local","row_sha3":"d7a9a2cf1982603cff397b0c1cf16a347e2c0196fc79770cbf51a0c4dd4977d4"}
+}

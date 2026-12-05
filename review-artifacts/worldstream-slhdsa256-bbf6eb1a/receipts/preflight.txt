@@ -1,0 +1,76 @@
+Original command: make -j4 lint-fast-preflight
+Original exit: 2
+Original checkout shared the older origin/main ref. The genuine fetched upstream could not be resolved as a merge base in this checkout.
+FAIL check-hash-pq-only                             165 ms (rc=2)
+lint-fast-preflight: precheck skipped after gate failure
+Exact candidate with verified fetched upstream in separate checkout.
+Targeted command: make -j2 check-hash-pq-only
+Targeted exit: 0
+Full retry command: make -j4 lint-fast-preflight
+Full retry exit: 0
+2026-12-05T12:37:01Z
+2026-12-05T12:45:07Z
+PASS check-capability-inventory-generated          4113 ms
+PASS check-toolgen                                  130 ms
+PASS check-no-stray-root-files                       39 ms
+PASS check-architecture-tree                        469 ms
+PASS check-no-stray-untracked-source                847 ms
+PASS check-no-live-lab-history                      766 ms
+PASS check-controller-private-headers              2691 ms
+PASS check-no-bare-tmp-fixture                     3989 ms
+PASS check-outparam-init-before-return             7093 ms
+PASS check-file-size-ceiling                        691 ms
+PASS check-hash-pq-only                            8109 ms
+PASS check-file-purpose                             498 ms
+PASS check-catalog-rooms                             68 ms
+PASS check-raw-sqlite                              7011 ms
+PASS check-flag-registry                           2965 ms
+PASS check-raw-malloc                              2882 ms
+PASS check-no-raw-sqlite-in-controllers            1149 ms
+PASS check-model-validation                          56 ms
+PASS check-json-value-init                         1481 ms
+PASS check-model-column-drift                       276 ms
+PASS check-model-ar-lifecycle                       584 ms
+PASS check-before-save-hooks                         21 ms
+PASS check-one-write-path                          1784 ms
+PASS check-cyclomatic-complexity                  11406 ms
+PASS check-pthread-create                          3500 ms
+PASS check-windows-platform-seam                  16944 ms
+PASS check-wallet-raw-prepare-log                   218 ms
+PASS check-wallet-log-privacy                        92 ms
+PASS check-dev-proof-native-fast-path                21 ms
+PASS check-hidden-return-under-lock                2622 ms
+PASS check-log-macro-return-type                   3279 ms
+PASS check-framework-shape                          136 ms
+PASS check-windows-acceptance-guard                 615 ms
+PASS check-pipefail-status-pipe                     451 ms
+PASS check-equihash-params                         2745 ms
+PASS check-doc-counts                              1446 ms
+PASS check-kpi-floor                               2200 ms
+PASS check-fortify-masked-decls                    4991 ms
+PASS check-orient-facts                             107 ms
+PASS check-supervisor-registration                 5305 ms
+PASS check-silent-errors-services                   483 ms
+PASS check-silent-errors-controllers                 58 ms
+PASS check-silent-errors-jobs                        32 ms
+PASS check-silent-errors-conditions                  42 ms
+PASS check-silent-errors-bool                       786 ms
+PASS check-describe-budget                        17001 ms
+PASS check-arena-view-stub                         5241 ms
+PASS check-hex-codec-single                        2380 ms
+PASS check-no-raw-clock-outside-platform           3287 ms
+PASS check-byte-order-codec-single                  827 ms
+PASS check-no-operator-paths                        802 ms
+PASS check-sqlite-step-row                         1840 ms
+PASS check-zcc-cache                              30596 ms
+PASS check-hotfork-stories                        11666 ms
+PASS check-malloc                                 30778 ms
+PASS check-api-reference-generated                 5246 ms
+PASS check-zcode-package-registry                 13742 ms
+PASS check-posix-ere-only                           641 ms
+PASS check-no-wallclock-assertion                  4959 ms
+PASS check-vendor-provenance                      35654 ms
+PASS check-command-input-keys                      7044 ms
+PASS check-capability-closure                     12204 ms
+precheck: 0 new failure(s) of 152 gates
+lint-fast-preflight: OK

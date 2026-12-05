@@ -1,0 +1,3 @@
+make -s t-list ONLY=package_release_pq,ops_release_sign,simnet_wallet_import_backup
+exit 2. t-list accepts one substring. No registered group executed in this invocation. The exact-run target accepts a comma-separated list.
+Discovery exit 2: make -s t-list ONLY=wallet_summary_handlers. This translation unit is called by test_wallet_summary_history. Zero groups executed before correction. Source and environment unchanged.

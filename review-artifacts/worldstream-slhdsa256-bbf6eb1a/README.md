@@ -29,6 +29,21 @@ The two test commands exited 0. The independent replay drives the public key-gen
 
 ## Operational scope
 
-This is a test contribution and a host evidence update. The combined repository preflight and native sender status will be recorded separately. Native publisher transfer, receiver proof, acceptance and upstream landing are separate. No mainnet use or wallet signing was involved. Wallet seed recovery of a spendable Ironwood note, fee-paying confirmed migration, a second node's applied spend, and PQ security of the shielded proof or encryption remain unqualified. The separate cleanup/recovery holds retain their prior scope.
+This is a test contribution and a host evidence update. The combined preflight history and native sender status are in handoff.md. Native publisher transfer, receiver proof, acceptance and upstream landing are separate. No mainnet use or wallet signing was involved. Wallet seed recovery of a spendable Ironwood note, fee-paying confirmed migration, a second node's applied spend, and PQ security of the shielded proof or encryption remain unqualified. The separate cleanup/recovery holds retain their prior scope.
 
-The next engineering check exercises the existing PQ-required package release policy with synthetic pins, signed manifests and wrong-domain data. Keep the exact Kimi spending candidate and receipt as prerequisites for claims about experimental payment validation.
+The subsequent release-policy checks exercised the existing PQ-required package route with synthetic pins, signed manifests and wrong-domain data. Keep the exact Kimi spending candidate and receipt as prerequisites for claims about experimental payment validation.
+
+## Follow-up observations
+
+The full preflight retry, private intake readbacks and native sender refusal are recorded in `handoff.md`. The bench observations are in `resources.json`. The separate wallet observations and remaining fee-paying acceptance conditions are in `wallet-recovery.md`. The source-linked decision record is `security-decisions.md`.
+
+Two supplemental C23 drivers exercised the admitted host’s AddressSanitizer and UndefinedBehaviorSanitizer builds. Their source, commands, results and exits are under `rng-failure` and `verify-mutations`. Six partial-entropy-failure controls checked all advertised output bytes and the surrounding guard bytes for all three suites. All returned `ERR_RANDOM`, zeroed the full output and preserved the guards. The bounded mutation run made 263 verifier calls using the public NIST group 29 case 399. It checked the original signature twice, 64 single-bit mutations per field across signature, message, context and public key, four invalid lengths and one mismatched suite. All returned the specified status. Its 256 mutation expectations are local negative controls derived from the valid signed statement. They are separate from the 38 official ACVP results.
+
+From the reviewed source checkout, set `P` to a writable copy of this evidence directory. Both commands exited 0.
+
+```sh
+sh "$P/rng-failure/run.sh" "$P/rng-failure"
+sh "$P/verify-mutations/run.sh" "$P/verify-mutations" "$P/verify-mutations/sigver-29-399.wire"
+```
+
+Nine distinct registered wallet, Ironwood-note and release-policy groups also passed with zero cached, failed or skipped. The detailed observations, fixture limitations and next cold-restore operation are in `wallet-recovery.md`. The observed native worker status for this lane showed `resident=free`, reason `worker-lock-absent`, with zero queued or running units. The native pool was unmeasured. The work ran in the admitted active session and the local checkpoint is resumable. No unattended execution is claimed.

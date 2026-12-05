@@ -1,0 +1,7 @@
+make -j4 t-fast-exact ONLY=ironwood_note_commitment,ironwood_public_outgoing T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:45:59Z
+2026-12-05T12:46:09Z
+==================== test_ironwood_note_commitment (PASS, 0.101s) ====================
+==================== test_ironwood_public_outgoing (PASS, 0.040s) ====================
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=2 groups_cached=0 groups_gated=1766 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/2 groups failed, 0 skipped (0.1s wall, 4 workers) [--exact filtered]

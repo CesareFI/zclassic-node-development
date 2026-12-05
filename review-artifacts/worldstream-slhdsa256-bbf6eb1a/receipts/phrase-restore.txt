@@ -1,0 +1,10 @@
+make -j4 t-fast-exact ONLY=wallet_create_shard_04 T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:48:14Z
+2026-12-05T12:49:16Z
+==================== test_wallet_create_shard_04 (PASS, 51.275s) ====================
+wallet_create: encrypted restore commits and returns its first address... OK
+wallet_create: reopened locked wallet detects payment to restore address... OK
+wallet_create: reopened child zero encodes to the committed reply address... OK
+wallet_create: restored wallet unlocks its child zero spending key... OK
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=1 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/1 groups failed, 0 skipped (51.3s wall, 4 workers) [--exact filtered]

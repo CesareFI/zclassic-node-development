@@ -1,0 +1,11 @@
+make -j4 t-fast-exact ONLY=wallet_private_relay T_FAST_EXACT_ARGS="--no-cache --verbose"
+2026-12-05T12:45:23Z
+2026-12-05T12:45:46Z
+==================== test_wallet_private_relay (PASS, 12.950s) ====================
+wallet_private_relay_persist: an unwritable public record is kept in memory, code -4... OK
+wallet_private_relay_persist: a later tick writes the record-only 'p' line... OK
+wallet_private_relay_persist: the checked reader parses it as a public record... OK
+wallet_private_relay_persist: an offer back with no wallet confirmation leaves the line... OK
+wallet_private_relay: public mode: after a restart the record comes back record-only, outside the private pool... OK
+SUITE VERDICT mode=cold groups_total=1768 groups_ran=1 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=b74f6c8889d8
+ALL TESTS PASSED — 0/1 groups failed, 0 skipped (13.0s wall, 4 workers) [--exact filtered]
