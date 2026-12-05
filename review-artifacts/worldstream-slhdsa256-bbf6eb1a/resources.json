@@ -1,0 +1,65 @@
+{
+  "scope": "separate isolated process per public test vector; GNU time -v; C operation duration includes result comparison; Linux x86-64",
+  "utc": "2026-12-05T12:22:37.976543+00:00",
+  "source": "bbf6eb1aea94ff30f57880fb487204e7b267bc51",
+  "single_case_per_mode": {
+    "keyGen": {
+      "status": 0,
+      "duration_ms": 139.788163,
+      "whole_process_max_rss_kib_gnu_time": 1536
+    },
+    "det": {
+      "status": 0,
+      "duration_ms": 1665.505226,
+      "whole_process_max_rss_kib_gnu_time": 1536
+    },
+    "hedged": {
+      "status": 0,
+      "duration_ms": 1666.241489,
+      "whole_process_max_rss_kib_gnu_time": 1152
+    },
+    "sigVer": {
+      "status": 0,
+      "duration_ms": 2.311747,
+      "whole_process_max_rss_kib_gnu_time": 1536
+    }
+  },
+  "inputs": {
+    "keyGen": "10/91",
+    "det": "29/258",
+    "hedged": "65/568",
+    "sigVer": "29/399"
+  },
+  "command": "/usr/bin/time -v -o <mode>.time ./replay <mode> < <mode>.wire",
+  "wire_encoding": "Six public fixture fields in replay.py order; each is prefixed by its 16-bit big-endian byte length. Verify inputs omit fixture secret keys.",
+  "signature_bytes": 29792,
+  "verification_ms_by_status": {
+    "valid": [
+      2.304954,
+      2.286448
+    ],
+    "well_formed_invalid": [
+      3.16878,
+      2.26586,
+      5.029929,
+      2.317949,
+      2.314763,
+      2.306547,
+      2.413862,
+      2.233648
+    ],
+    "wrong_length": [
+      0.002084,
+      0.001993,
+      0.002044,
+      0.002044
+    ]
+  },
+  "capacity_example": {
+    "hypothetical_payload_budget_bytes": 2000000,
+    "max_raw_signatures_before_any_overhead": 67,
+    "unused_bytes_before_overhead": 3936,
+    "interpretation": "Byte arithmetic only. Not a measurement of accepted transactions, block capacity, relay fees, signature batching or node throughput."
+  },
+  "limitations": "Whole-process RSS includes the loader and test buffers. One sample per mode; no cross-host comparison, stack-specific bound, constant-time audit or certification."
+}

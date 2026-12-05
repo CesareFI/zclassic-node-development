@@ -1,0 +1,13 @@
+acvp keygen SHAKE-128s: 10 vectors passed
+acvp keygen SHAKE-192s: 10 vectors passed
+acvp keygen SHAKE-256s: 1 vectors passed
+acvp sign   SHAKE-128s: 12 vectors passed
+acvp sign   SHAKE-192s: 12 vectors passed
+acvp sign   SHAKE-256s: 2 vectors passed
+acvp verify SHAKE-128s: 28 vectors passed
+acvp verify SHAKE-192s: 28 vectors passed
+acvp verify SHAKE-256s: 2 vectors passed
+timing SHAKE-128s: sign 3377.1 ms, verify 3.29 ms (printed, not asserted)
+timing SHAKE-192s: sign 5927.3 ms, verify 4.83 ms (printed, not asserted)
+timing SHAKE-256s: sign 5224.1 ms, verify 7.22 ms (printed, not asserted)
+slhdsa test passed
