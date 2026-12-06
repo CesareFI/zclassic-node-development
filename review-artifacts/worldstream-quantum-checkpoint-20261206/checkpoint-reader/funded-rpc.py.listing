@@ -116,4 +116,427 @@ class FixtureNode:
         offline_setup = args in (("core","wallet","create"),("core","wallet","recovery","restore"))
         argv = self.prefix(SETUP_BINARY if offline_setup else binary) + ["-regtest", f"-datadir={self.dd}", f"-rpcport={self.rpc}", *args]
         payload = None if data is None else json.dumps(data).encode()
-      
+        if payload is not None:
+            argv.append("--input=-")
+        res = subprocess.run(argv, env=self.env(), input=payload, capture_output=True,
+                             close_fds=True, timeout=timeout)
+        out = parse(res.stdout.decode(errors="replace"))
+        if args[0] == "core" and not isinstance(out,dict):
+            envelopes = [parse(line) for line in res.stdout.decode(errors="replace").splitlines()]
+            matches = [e for e in envelopes if isinstance(e,dict) and e.get("schema") == "zcl.result.v1"
+                       and e.get("command") == ".".join(args)]
+            if len(matches) == 1:
+                out = matches[0]
+        if self.restrict_to and res.returncode == 0:
+            probes = [line for line in res.stderr.decode(errors="replace").splitlines()
+                      if line.startswith("fixture: abi=") and "original open=-1 errno=13 backup open=ok" in line]
+            assert len(probes) == 1
+            if not self.probe_recorded:
+                record("restoration process access probe", uid=os.geteuid(), result=probes[0],
+                       operation="open original node.db O_RDONLY and permitted public marker O_RDONLY")
+                self.probe_recorded = True
+        if soft and args[0] == "z_getbalance" and res.returncode:
+            whole = (res.stdout + res.stderr).decode(errors="replace")
+            return res.returncode, CHECKPOINT_ERROR if CHECKPOINT_ERROR in whole else None
+        if res.returncode and not soft:
+            safe = out.get("error", {}) if isinstance(out, dict) else {}
+            code = safe.get("code") if isinstance(safe, dict) else None
+            # Keep raw stderr private. It is never part of a public report.
+            if data is None and not any("walletpassphrase" in str(a) for a in args):
+                (capture / f"{calls}-{self.name}-failure.stderr").write_bytes(res.stderr)
+            record("command failed", node=self.name, operation=".".join(args[:4]) if args[0] == "core" else args[0],
+                   exit=res.returncode, code=code if isinstance(code,str) and code.replace("_","").isalnum() else None,
+                   stdout_bytes=len(res.stdout), stderr_bytes=len(res.stderr), call=calls)
+            raise RuntimeError(f"{self.name} {args[:4]} exit={res.returncode} "
+                               f"code={code}, stdout_bytes={len(res.stdout)} "
+                               f"stderr_bytes={len(res.stderr)}")
+        return (res.returncode, out) if soft else out
+
+    def start(self, peer=None, backup_password=None):
+        env = self.env()
+        if backup_password:
+            env["WALLET_BACKUP_PASSWORD"] = backup_password
+        args = self.prefix() + ["-regtest", "-regtestshielded", "-nolegacyimport",
+                f"-paramsdir={self.home / '.zcash-params'}", f"-datadir={self.dd}", f"-rpcport={self.rpc}",
+                f"-port={self.p2p}", "-operator-lane=dev", "-wallet-no-phrase-backup",
+                f"-walletbackup={int(backup_password is not None)}",
+                "-showmetrics=0", "-packagehost=0", "-private-listeners", "-bind=127.0.0.1",
+                "-no-tor", f"-connect=127.0.0.1:{peer.p2p if peer else 1}"]
+        log = (self.home / "private-node.log").open("ab")
+        try:
+            self.child = subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL,
+                                          stdout=log, stderr=log, close_fds=True,
+                                          start_new_session=True)
+        finally:
+            log.close()
+        def ready():
+            if self.child.poll() is not None:
+                raise RuntimeError(f"{self.name} boot exit={self.child.returncode}")
+            rc, info = self.run("getblockchaininfo", soft=True, timeout=8)
+            return rc == 0 and isinstance(info, dict) and info.get("chain") == "regtest"
+        wait(self.name + " regtest readiness", ready, 45)
+
+    def stop(self):
+        if not self.child:
+            return
+        if self.child.poll() is None:
+            try:
+                self.run("stop", soft=True, timeout=8)
+                self.child.wait(timeout=15)
+            finally:
+                for sig in (signal.SIGTERM, signal.SIGKILL):
+                    if self.child.poll() is not None:
+                        break
+                    try:
+                        os.killpg(self.child.pid, sig)
+                        self.child.wait(timeout=5)
+                    except (ProcessLookupError, subprocess.TimeoutExpired):
+                        continue
+                self.child.wait(timeout=5)
+        code = self.child.returncode
+        self.child = None
+        assert code == 0, (self.name, "node exit", code)
+
+
+def wait(description, fn, seconds=45):
+    until = time.monotonic() + seconds
+    while time.monotonic() < until:
+        if fn():
+            return
+        time.sleep(0.35)
+    raise RuntimeError("deadline: " + description)
+
+
+def mine(node, address, count):
+    before = node.run("getblockcount")
+    pending = count
+    while pending:
+        n = min(pending, 10)
+        hashes = node.run("generatetoaddress", str(n), address, timeout=60)
+        assert isinstance(hashes, list) and len(hashes) == n
+        pending -= n
+        wait("applied mining height", lambda: node.run("getblockcount") == before + count - pending)
+    return before + count
+
+
+def confirmed_pair(first, second, height, txid):
+    wait("peer applied height", lambda: second.run("getblockcount") >= height, 90)
+    block = first.run("getblockhash", str(height))
+    assert second.run("getblockhash", str(height)) == block
+    for node in (first, second):
+        body = node.run("getblock", block, "1")
+        assert body["hash"] == block and body["height"] == height and body["confirmations"] >= 1
+        assert txid in body["tx"]
+    record("two local applied bodies", txid=txid, block=block, height=height)
+    return block
+
+
+
+def checkpoint(name):
+    global phase
+    phase = name
+    record("phase", name=name)
+
+
+def sha(path):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file,"sha256").hexdigest()
+
+
+def zats(value):
+    quantity = Decimal(str(value)) * UNIT
+    assert quantity.is_finite() and quantity == quantity.to_integral_value()
+    return int(quantity)
+
+
+def stage_params(node):
+    destination = node.home / ".zcash-params"
+    destination.mkdir()
+    for name, (size, digest) in PINS.items():
+        fd = os.open(pair / name, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as source, (destination / name).open("xb") as target:
+            meta = os.fstat(source.fileno())
+            assert stat.S_ISREG(meta.st_mode) and meta.st_size == size, name
+            shutil.copyfileobj(source, target, 1024 * 1024)
+        assert (destination / name).stat().st_size == size and sha(destination / name) == digest, name
+    record("public proving inputs", node=node.name, files={k:v for k,v in PINS.items()})
+
+
+def native_call(node, command, data=None, timeout=100):
+    reply = node.run(*command.split(), data=data, timeout=timeout)
+    assert isinstance(reply, dict) and reply.get("schema") == "zcl.result.v1", command
+    assert reply.get("command") == command.replace(" ", ".") and reply.get("ok") is True, command
+    assert isinstance(reply.get("data"), dict), command
+    return reply["data"]
+
+
+def verified_send(node, source, recipient, amount, purpose):
+    checkpoint(purpose + " plan")
+    key = "sapling-recovery-" + purpose
+    command = "core wallet shielded send"
+    coins = format(Decimal(amount) / UNIT, ".8f")
+    request = {"wallet_scope":"dev","from":source,"to":recipient,"amount":coins,
+               "idempotency_key":key}
+    plan = native_call(node, command, request)
+    assert plan["stage"] == "plan" and plan["committed"] is False
+    assert plan["from"] == source and plan["to"] == recipient and plan["amount_zat"] == amount
+    assert plan["fee_zat"] == 100 and plan["total_zat"] == amount + 100
+    commit = json.loads(plan["commit_input"])
+    assert all(commit[k] == v for k,v in request.items())
+    assert commit["confirm"] is True and commit["fee_zat"] == 100
+    assert commit["plan_token"] and commit["plan_token"] == plan["plan_token"]
+    # This fsync precedes the only mutating call. Only a readback may resolve an ambiguous result.
+    checkpoint(purpose + " submission requested")
+    record("submission intent", purpose=purpose, idempotency_key=key, amount_zat=amount, fee_zat=100)
+    done = native_call(node, command, commit)
+    txid = done["txid"]
+    assert isinstance(txid,str) and len(txid) == 64 and len(bytes.fromhex(txid)) == 32
+    assert done["stage"] == "committed" and done["committed"] is True and done["replayed"] is False
+    assert done["fee_zat"] == 100 and done["idempotency_key"] == key and done["plan_token"] == plan["plan_token"]
+    record("submission returned", purpose=purpose, txid=txid, amount_zat=amount, fee_zat=100)
+    return txid
+
+
+def checked_tx(node, height, txid):
+    block = node.run("getblockhash", str(height))
+    body = node.run("getblock", block, "2", timeout=60)
+    assert body["hash"] == block and body["height"] == height and body["confirmations"] >= 1
+    matches = [t for t in body["tx"] if t["txid"] == txid]
+    assert len(matches) == 1
+    return block, matches[0]
+
+
+def confirmed_notes(node, address):
+    notes = native_call(node,"core wallet shielded notes")
+    assert notes["count"] == len(notes["notes"])
+    assert not notes.get("_page", {}).get("truncated", False)
+    return [n for n in notes["notes"] if n["address"] == address]
+
+
+def main():
+    source = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+    assert source == SOURCE and sha(binary) == BINARY_SHA, "source or binary pin changed"
+    assert binary == (Path.cwd() / "build/bin/z23").resolve(strict=True)
+    assert guard == (approved_cases/"recovery-child").resolve(strict=True)
+    assert sha(SETUP_BINARY)==SETUP_SHA
+    record("start", source=source, offline_create_restore_source="b06c37ddeb11e4e9cb66a712ad76ce4c2cc8736a", offline_setup_sha256=SETUP_SHA, binary_sha256=BINARY_SHA, guard_sha256=sha(guard),
+           driver_sha256=sha(Path(__file__)), network="regtest -regtestshielded", scope="local two-process")
+    relay, original, restored = (FixtureNode(x) for x in ("public-chain","original","restored"))
+    for node in (relay, original, restored):
+        stage_params(node)
+    checkpoint("create ordinary native phrase wallet before funding")
+    assert not list(original.dd.iterdir())
+    first_password = secrets.token_hex(24)
+    source_report = native_call(original, "core wallet create",
+        {"datadir":str(original.dd),"passphrase":first_password})
+    phrase = source_report.pop("phrase")
+    assert isinstance(phrase,str) and len(phrase.split()) == 24
+    address = source_report["first_shielded_address"]
+    assert isinstance(address,str) and address.startswith("zregtestsapling1")
+    assert source_report["encrypted_at_rest"] is True
+    old_db = original.dd/"node.db"
+    assert old_db.is_file() and not old_db.is_symlink()
+    # Only the original node receives this at-rest credential, for its own spend.
+    with (original.cred/"wallet-passphrase").open("x") as f:
+        f.write(first_password)
+    first_password = None
+    source_report.clear()
+    record("pre-funding native recovery words received", words=len(phrase.split()),
+           address_sha256=hashlib.sha256(address.encode()).hexdigest(), source_was_encrypted=True)
+    public_marker = restored.home/"allowed-fixture"
+    public_marker.write_text("public positive access control\n")
+    restored.restrict_to = (public_marker,old_db)
+    # The source has no network connection; funding can arrive after this point.
+    checkpoint("fund post-backup Sapling address")
+    relay.start()
+    assert relay.run("getblockcount") == 0 and relay.run("getblockhash","0") == GENESIS
+    miner_address = relay.run("getnewaddress")
+    assert mine(relay, miner_address, 101) == 101
+    inputs = {(u["txid"],u["vout"]):zats(u["amount"]) for u in relay.run("listunspent") if u["spendable"]}
+    funding = verified_send(relay, miner_address, address, 500000000, "funding")
+    checkpoint("observe and mine submitted funding")
+    assert funding in relay.run("getrawmempool"), "funding submission unresolved before mining"
+    h = mine(relay, miner_address, 1)
+    assert h == 102
+    funding_block, credit = checked_tx(relay, h, funding)
+    assert credit["sapling_spends"] == 0 and credit["sapling_outputs"] >= 1
+    assert credit["sapling_value_balance_zat"] == -500000000
+    actual_fee = (sum(inputs[i["txid"],i["vout"]] for i in credit["vin"]) +
+                  credit["sapling_value_balance_zat"] - sum(zats(o["value"]) for o in credit["vout"]))
+    assert actual_fee == 100
+    record("shielding applied", txid=funding, block=funding_block, height=h, sapling_credit_zat=500000000,
+           actual_fee_zat=actual_fee)
+    # The registered wallet matrix mines ten additional blocks before a private spend.
+    tip = mine(relay, miner_address, 10)
+    assert tip == 112
+
+    checkpoint("confirm an original-wallet spend and its surviving shielded change")
+    original.start(peer=relay)
+    wait("original applied funded chain",lambda: original.run("getblockcount") == tip,150)
+    assert original.run("getblockhash",str(tip)) == relay.run("getblockhash",str(tip))
+    source_scan = original.run("rescanblockchain","1",str(tip),timeout=125)
+    assert source_scan["coverage_ok"] and source_scan["blocks_scanned"] == tip
+    before_spend = confirmed_notes(original,address)
+    assert len(before_spend)==1 and before_spend[0]["txid"]==funding
+    assert zats(before_spend[0]["amount"]) == 500000000
+    built = native_call(original,"core wallet rescan-witnesses",timeout=130)
+    assert built["completed"] and built["result"]["witnesses_saved"] >= 1
+    first_recipient = relay.run("getnewaddress")
+    partial = verified_send(original,address,first_recipient,199999900,"original-partial")
+    wait("original partial spend on mining peer",lambda:partial in relay.run("getrawmempool"))
+    partial_height = mine(relay, miner_address, 1)
+    assert partial_height == 113
+    partial_block = confirmed_pair(relay,original,partial_height,partial)
+    assert applied_withdrawal(relay,partial_height,partial,first_recipient,200000000) == partial_block
+    assert applied_withdrawal(original,partial_height,partial,first_recipient,200000000) == partial_block
+    original.stop()
+    original_digest = sha(old_db)
+    record("original partial spend applied", txid=partial,block=partial_block,height=partial_height,
+           original_note_zat=500000000, recipient_zat=199999900, actual_fee_zat=100,
+           expected_remaining_zat=300000000)
+    tip=mine(relay,miner_address,10)
+    assert tip == 123
+    checkpoint("restore from native words without source wallet, password or database")
+    assert not list(restored.dd.iterdir())
+    target_pass = secrets.token_hex(24)
+    cmd = "core wallet recovery restore"
+    req = {"datadir":str(restored.dd),"phrase":phrase,"shielded_only":True,"passphrase":target_pass}
+    plan = native_call(restored,cmd,req)
+    assert plan["stage"] == "plan" and plan["committed"] is False
+    assert plan["first_shielded_address"] == address and not list(restored.dd.iterdir())
+    commit = json.loads(plan["commit_input"])
+    assert commit == {"datadir":str(restored.dd), "confirm":True, "phrase":"<your words>","shielded_only":True}
+    commit.update(phrase=phrase,passphrase=target_pass)
+    done = native_call(restored,cmd,commit)
+    assert done["stage"] == "committed" and done["committed"] is True
+    assert done["first_shielded_address"] == address and done["encrypted_at_rest"] is True
+    assert done["target_db"] == str(restored.dd/"node.db")
+    assert sha(old_db) == original_digest
+    credential = restored.cred/"wallet-passphrase"
+    with credential.open("x") as f:
+        f.write(target_pass)
+    assert credential.stat().st_mode & 0o077 == 0
+    req.clear(); commit.clear()
+    target_pass = phrase = None
+    record("fresh phrase restore committed", original_db_sha256_unchanged=True, same_address=True,
+           backup_kind="native 24 words", original_password_transferred=False, backup_db_transferred=False,
+           note_cache_transferred=False, target_encrypted=True)
+    checkpoint("recognize restored authority and note on public blocks")
+    restored.start(peer=relay)
+    wait("restored applied height",lambda: restored.run("getblockcount") == tip,150)
+    assert restored.run("getblockhash",str(tip)) == relay.run("getblockhash",str(tip))
+    assert checked_tx(restored,h,funding)[0] == funding_block
+    owned = address in restored.run("z_listaddresses")
+    record("restored pre-funding address", present=owned)
+    assert owned, "restored wallet does not list the pre-funding address"
+    scan = restored.run("rescanblockchain","1",str(tip),timeout=125)
+    record("wallet public-block scan", **{k:scan.get(k) for k in ("coverage_ok","start_height","stop_height","blocks_in_range",
+           "blocks_indexed","blocks_scanned","blocks_no_index","blocks_missing_data","blocks_read_failed","sapling_key_count",
+           "shielded_notes_found","shielded_scan_skipped","blocker")})
+    assert scan["start_height"] == 1 and scan["stop_height"] == tip
+    assert scan["coverage_ok"] and scan["blocks_in_range"] == scan["blocks_indexed"] == scan["blocks_scanned"] == tip
+    assert scan["blocks_no_index"] == scan["blocks_missing_data"] == scan["blocks_read_failed"] == 0
+    assert scan["sapling_key_count"] > 0 and not scan["shielded_scan_skipped"], "no restored Sapling scanning capability"
+    assert checked_tx(restored,partial_height,partial)[0] == partial_block
+    checkpoint("observe restored wallet and block before declaring recovery ready")
+    anchor = time.monotonic()
+    def sample(stage):
+        import sqlite3
+        target_db = restored.dd/"node.db"
+        assert not target_db.is_symlink() and target_db.resolve(strict=True)==target_db
+        phase_tip=restored.run("getblockhash",str(tip))
+        db=sqlite3.connect(target_db.as_uri()+"?mode=ro",uri=True,timeout=1)
+        try:
+            db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN")
+            meta=dict(db.execute("SELECT key,value FROM node_state WHERE key IN (?,?)",
+                      ("sync_projection_tip_hash","sync_projection_tip_height")))
+            def note_state(txid):
+                data=bytes.fromhex(txid)
+                return [{"value_zat":v, "marked_spent":bool(sp)} for v,sp in db.execute(
+                    "SELECT value, spent_txid IS NOT NULL FROM wallet_sapling_notes WHERE txid IN (?,?) ORDER BY output_index",(data,data[::-1]))]
+            frows=note_state(funding)
+            crows=note_state(partial)
+            h=meta.get("sync_projection_tip_height"); x=meta.get("sync_projection_tip_hash")
+            proj_h=int.from_bytes(h,byteorder=sys.byteorder,signed=True) if isinstance(h,bytes) and len(h)==8 else None
+            expected=bytes.fromhex(phase_tip)
+            record("read-only projection snapshot",observation=stage,elapsed_ms=round((time.monotonic()-anchor)*1000),
+                active_height=tip,active_hash=phase_tip,projection_height=proj_h,height_bytes=len(h) if isinstance(h,bytes) else None,
+                hash_bytes=len(x) if isinstance(x,bytes) else None,hash_matches_display_order=x==expected,
+                hash_matches_reversed_display_order=x==expected[::-1],funding_rows=frows,change_rows=crows)
+        finally:
+            db.close()
+        block, tx = checked_tx(restored, partial_height, partial)
+        assert block == partial_block and tx["sapling_spends"] == 1 and tx["sapling_outputs"] == 1
+        assert tx["sapling_value_balance_zat"] == 200000000
+        d = native_call(restored, "core wallet shielded notes")
+        rows = d["notes"]
+        assert d["count"] == len(rows) and not d.get("_page", {}).get("truncated", False)
+        notes = [dict(txid=n["txid"], height=n["block_height"], amount_zat=zats(n["amount"])) for n in rows]
+        rc, response = restored.run("z_getbalance", address, soft=True)
+        amount = zats(response) if rc == 0 else None
+        diagnostic = response if rc else None
+        if rc and diagnostic not in (None, CHECKPOINT_ERROR):
+            raise RuntimeError("unrecognized projection failure")
+        outcome = "correct balance" if rc == 0 and amount == 300000000 else (
+            "checkpoint unavailable" if rc != 0 and diagnostic == CHECKPOINT_ERROR else "unexpected")
+        exact_surviving_change = (
+            notes == [dict(txid=partial, height=partial_height, amount_zat=300000000)]
+            and frows == [{"value_zat":500000000,"marked_spent":True}]
+            and crows == [{"value_zat":300000000,"marked_spent":False}]
+            and proj_h == tip and x == expected[::-1])
+        record("view sample", observation=stage, exact_surviving_change=exact_surviving_change, elapsed_ms=round((time.monotonic()-anchor)*1000),
+               height=restored.run("getblockcount"), block_hash=block, notes=notes, balance_zat=amount,
+               rpc_exit=rc, diagnostic=diagnostic, outcome=outcome, peer_count=len(restored.run("getpeerinfo")))
+        return dict(outcome=outcome, exact_surviving_change=exact_surviving_change, lag=proj_h!=tip or x!=expected[::-1])
+    samples=[sample("immediately after complete scan")]
+    for interval in (3,10,20):
+        time.sleep(max(0, interval-(time.monotonic()-anchor)))
+        samples.append(sample("same process at "+str(interval)+" seconds"))
+    record("projection observations complete", live_samples=samples,
+           refused_reads=sum(v["outcome"]=="checkpoint unavailable" for v in samples),
+           lag_snapshots=sum(v["lag"] for v in samples),
+           restored_spend_attempts=0, witness_rebuilds=0)
+    assert all(v["outcome"] != "unexpected" for v in samples), samples
+    assert samples[-1]["outcome"] == "correct balance" and samples[-1]["exact_surviving_change"], samples
+
+
+def applied_withdrawal(node,height,txid,recipient,debit):
+    block, tx = checked_tx(node,height,txid)
+    assert tx["sapling_spends"] == 1 and tx["sapling_value_balance_zat"] == debit
+    assert len(tx["vin"]) == 0
+    outputs = tx["vout"]
+    assert sum(zats(o["value"]) for o in outputs) == debit - 100
+    recipients = [o for o in outputs if recipient in o["scriptPubKey"].get("addresses",[])]
+    assert len(recipients) == 1 and zats(recipients[0]["value"]) == debit - 100
+    return block
+
+
+def terminate(number,frame):
+    raise SystemExit(128+number)
+
+
+for signum in (signal.SIGTERM,signal.SIGALRM):
+    signal.signal(signum,terminate)
+signal.alarm(720)
+try:
+    main()
+except BaseException as exc:
+    # Private CLI diagnostics stay inside the disposable case. Keep public records free of authority material.
+    tb = exc.__traceback__
+    while tb and tb.tb_next:
+        tb = tb.tb_next
+    record("trial stopped", phase=phase, failure_type=type(exc).__name__,
+           line=tb.tb_lineno if tb else None)
+    raise
+finally:
+    signal.alarm(0)
+    errors = []
+    for node in reversed(nodes):
+        try:
+            node.stop()
+        except Exception as exc:
+            errors.append((node.name,type(exc).__name__))
+    record("closed", invocation_count=calls, cleanup_errors=errors)
+    if errors and sys.exc_info()[0] is None:
+        raise RuntimeError("fixture cleanup failed")

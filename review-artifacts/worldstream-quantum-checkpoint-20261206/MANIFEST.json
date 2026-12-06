@@ -129,4 +129,42 @@
   },
   "worldstream-ordinary-post-reorg-spend-a7699796-public.tar.gz": {
     "bytes": 13622,
-    "sha256": "1347ef852cd32023857ca6aea5c3826352ab6f01eb9aded4
+    "sha256": "1347ef852cd32023857ca6aea5c3826352ab6f01eb9aded4c48eea9df09c547e"
+  },
+  "worldstream-precheck-8b09f2fd-qualified-public.tar.gz": {
+    "bytes": 47815,
+    "sha256": "c6358913d825e19e41f234e71b2eb1ae472761129c2fc1fdb552aa40c8466c60"
+  },
+  "worldstream-release-receiver-6d072d73-public.tar.gz": {
+    "bytes": 27211,
+    "sha256": "687bb79e8431b03229a4d51ce22ceba5f20c863f0a3117db8529d971bd4497e0"
+  },
+  "worldstream-release2-paid-anchor-and-wallet-20261205-public.tar.gz": {
+    "bytes": 21134,
+    "sha256": "c40f1daafb46196ca63a1f1fe37c66f01ffe13b008fd74cb00005ec8a5ad9773"
+  },
+  "worldstream-release2-transport-funding-slh192-20261205-public.tar.gz": {
+    "bytes": 5459,
+    "sha256": "e078ba5837b51a00528e0403eb0d652c80e4db402d6053ade9a1ee2e5b43f7a0"
+  },
+  "worldstream-sapling-balance-model-b06c37dd-20261206-public.tar.gz": {
+    "bytes": 6111,
+    "sha256": "0cf4abfc7d82472ef4ea971ebf62fca4d85f90c369c161cd2918a633d3fc1777"
+  },
+  "worldstream-sapling-recovered-f7970970-public.tar.gz": {
+    "bytes": 13033,
+    "sha256": "48aa63200b7a633c7cedcc24d639077f81331a8f2b1eea0b5ff0618f86f41d9f"
+  },
+  "worldstream-standalone-wallet-network-b06c37dd-20261206-public.tar.gz": {
+    "bytes": 36958,
+    "sha256": "8fe9e139df1474085ded45d88fc7dbe3d1f8c134c19e4694046d99bca153b3ef"
+  },
+  "worldstream-wallet-confirmation-1c59bb4a-public.tar.gz": {
+    "bytes": 26833,
+    "sha256": "a45b66ea58ea90b46b5eb8d48ce2ae034c07d1d6e1c07f562662601f01cb260f"
+  },
+  "worldstream-wallet-reconsider-a7699796-public.tar.gz": {
+    "bytes": 35572,
+    "sha256": "ffbeff73ffa4ce098b03e1e5eecbff12f98c11b97914513def83b4471f20c6ee"
+  }
+}

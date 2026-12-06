@@ -105,4 +105,35 @@ index 09aeb98c9..1736c46a9 100644
 +        bool wide_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
 +        int64_t expected_height = 200;
 +        uint8_t long_height[sizeof(expected_height) + 1] = {0};
-+        memcpy(long_height, &expected_height, sizeof(expected_
++        memcpy(long_height, &expected_height, sizeof(expected_height));
++        ASSERT(node_db_state_set(&f.ndb, "sync_projection_tip_height",
++                                 long_height, sizeof(long_height)));
++        bool long_height_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
++        ASSERT(node_db_sync_set_tip(&f.ndb, served, 200));
++        uint8_t long_hash[sizeof(served) + 1] = {0};
++        memcpy(long_hash, served, sizeof(served));
++        ASSERT(node_db_state_set(&f.ndb, "sync_projection_tip_hash", long_hash, sizeof(long_hash)));
++        bool long_hash_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
++        printf("  malformed checkpoint returned amount: wide height=%d, long height=%d, long hash=%d\n",
++               wide_accepted, long_height_accepted, long_hash_accepted);
++        ASSERT(!wide_accepted && !long_height_accepted && !long_hash_accepted);
++        ASSERT_STR_EQ(blocked, "Wallet balance unavailable: database read failed");
++        int decoded_height = 0;
++        ASSERT(node_db_state_delete(&f.ndb, "sync_projection_tip_height"));
++        ASSERT(node_db_sync_get_tip_height_checked(&f.ndb, &decoded_height));
++        ASSERT_EQ(decoded_height, -1);
++        ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        const int64_t endpoints[] = { -2, -1, INT32_MAX };
++        const bool valid[] = { false, true, true };
++        for (size_t i = 0; i < sizeof(endpoints) / sizeof(endpoints[0]); ++i) {
++            ASSERT(node_db_state_set_int(&f.ndb, "sync_projection_tip_height", endpoints[i]));
++            ASSERT_EQ(node_db_sync_get_tip_height_checked(&f.ndb, &decoded_height), valid[i]);
++            ASSERT_EQ(decoded_height, valid[i] ? (int)endpoints[i] : -1);
++            ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        }
++        ASSERT(node_db_sync_set_tip(&f.ndb, served, 200));
++        ASSERT(wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, "3.00000000");
+         memory_cleanse(&acct, sizeof(acct));
+         PASS();
+     } _test_next:;

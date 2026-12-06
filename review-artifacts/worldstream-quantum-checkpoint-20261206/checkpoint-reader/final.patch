@@ -111,4 +111,233 @@ index c15979371..4b1f17713 100644
 +    const struct sapling_key_entry *key =
 +        sapling_keystore_find_by_owned_address(keys, z_d, z_pkd);
 +    bool owned = key != NULL;
-+  
++    if (owned) memcpy(sum.ivk, key->ivk, sizeof(sum.ivk));
++    zcl_mutex_unlock(&keys->cs);
++
++    if (owned) {
++        if (sum.attached) {
++            if (!sapling_balance_served_tip(&sum.tip))
++                return sapling_balance_checkpoint_unavailable(result);
++        } else {
++            zcl_mutex_lock(&ctx->wallet->cs);
++            sum.tip.height = ctx->wallet->best_block_height;
++            zcl_mutex_unlock(&ctx->wallet->cs);
+         }
+-        balance = db_sapling_note_balance_for_diversifier_minconf(
+-            ctx->node_db, ske->ivk, z_d, tip, minconf);
+-        if (balance < 0) return wallet_balance_unavailable(result);
++        if (!wallet_db_read_snapshot(ctx->node_db, collect_sapling_address_sum, &sum))
++            return wallet_balance_unavailable(result);
++        struct sapling_balance_tip after;
++        if (sum.attached && (sum.stale || !sapling_balance_served_tip(&after) ||
++            after.height != sum.tip.height || !uint256_eq(&after.hash, &sum.tip.hash)))
++            return sapling_balance_checkpoint_unavailable(result);
+     }
+     char buf[32];
+-    format_amount(balance, buf, sizeof(buf));
++    format_amount(sum.balance, buf, sizeof(buf));
+     json_set_str(result, buf);
+     return true;
+ }
+diff --git a/engine/controllers/src/sync_controller_writers.c b/engine/controllers/src/sync_controller_writers.c
+index 807c9da01..f296a312b 100644
+--- a/engine/controllers/src/sync_controller_writers.c
++++ b/engine/controllers/src/sync_controller_writers.c
+@@ -41,6 +41,7 @@
+ #include "support/cleanse.h"
+ #include "event/event.h"
+ #include "config/runtime.h"
++#include <limits.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -796,6 +797,7 @@ int node_db_sync_get_tip_height(struct node_db *ndb)
+ bool node_db_sync_get_tip_height_checked(struct node_db *ndb, int *height_out)
+ {
+     int64_t h = -1;
++    uint8_t encoded[sizeof(h) + 1];
+     size_t len = 0;
+     bool present = false;
+ 
+@@ -804,35 +806,57 @@ bool node_db_sync_get_tip_height_checked(struct node_db *ndb, int *height_out)
+     if (!ndb || !height_out)
+         LOG_FAIL("sync", "get_tip_height_checked: invalid args (ndb=%p, "
+                  "height_out=%p)", (void *)ndb, (void *)height_out);
+-    if (!node_db_state_read(ndb, SYNC_PROJECTION_TIP_HEIGHT_KEY, &h,
+-                            sizeof(h), &len, &present)) {
++    /* state_read reports bytes copied, so request one extra byte to detect
++     * an overlong field before decoding its signed native-width value. */
++    if (!node_db_state_read(ndb, SYNC_PROJECTION_TIP_HEIGHT_KEY, encoded,
++                            sizeof(encoded), &len, &present)) {
+         LOG_WARN("sync", "projection tip read failed (key=%s): %s; the tip "
+                  "is unknown, not absent, so nothing starts from it",
+                  SYNC_PROJECTION_TIP_HEIGHT_KEY,
+                  ndb->open ? sqlite3_errmsg(ndb->db) : "handle closed");
+         return false;
+     }
+-    if (present && len != sizeof(h)) {
+-        LOG_WARN("sync", "projection tip malformed (key=%s): %zu bytes, "
+-                 "expected %zu; the tip is unknown, not absent",
++    if (!present) {
++        /* The blob reader also marks empty/NULL values absent. Only a
++         * genuinely missing row has the optional checkpoint semantics. */
++        if (!node_db_state_contains(ndb, SYNC_PROJECTION_TIP_HEIGHT_KEY, &present)) {
++            LOG_WARN("sync", "projection tip presence could not be read");
++            return false;
++        }
++        if (!present) return true;
++    }
++    if (len != sizeof(h)) {
++        LOG_WARN("sync", "projection tip malformed (key=%s): %zu copied bytes, "
++                 "expected exactly %zu; the tip is unknown",
+                  SYNC_PROJECTION_TIP_HEIGHT_KEY, len, sizeof(h));
+         return false;
+     }
+-    *height_out = present ? (int)h : -1;
++    memcpy(&h, encoded, sizeof(h));
++    if (h < -1 || h > INT_MAX) {
++        LOG_WARN("sync", "projection tip height is outside the supported range");
++        return false;
++    }
++    *height_out = (int)h;
+     return true;
+ }
+ 
+ bool node_db_sync_get_tip_hash(struct node_db *ndb, uint8_t hash_out[32])
+ {
++    uint8_t encoded[33];
+     size_t len = 0;
+ 
+     if (!ndb || !hash_out || !ndb->open)
+         LOG_FAIL("sync", "get_tip_hash: invalid args (ndb=%p, hash_out=%p)",
+                  (void *)ndb, (void *)hash_out);
+     if (!node_db_state_get(ndb, SYNC_PROJECTION_TIP_HASH_KEY,
+-                           hash_out, 32, &len))
++                           encoded, sizeof(encoded), &len))
+         LOG_FAIL("sync", "get_tip_hash: node_db_state_get failed for projection tip hash");
+-    return len == 32;
++    if (len != 32) {
++        LOG_WARN("sync", "projection tip hash malformed: expected exactly 32 bytes");
++        return false;
++    }
++    memcpy(hash_out, encoded, 32);
++    return true;
+ }
+ 
+ static bool node_db_sync_set_tip_write(struct node_db *ndb, void *ctx)
+diff --git a/tests/harness/src/test_wallet_diversified_receive.c b/tests/harness/src/test_wallet_diversified_receive.c
+index c38189f02..1736c46a9 100644
+--- a/tests/harness/src/test_wallet_diversified_receive.c
++++ b/tests/harness/src/test_wallet_diversified_receive.c
+@@ -30,6 +30,7 @@
+ #include "core/uint256.h"
+ #include "json/json.h"
+ #include "jobs/reducer_frontier.h"
++#include "jobs/tip_finalize_stage.h"
+ #include "jobs/reducer_frontier_schema.h"
+ #include "kernel/command_registry.h"
+ #include "models/database.h"
+@@ -1266,6 +1267,9 @@ static int test_issued_address_balance(void)
+ {
+     int failures = 0;
+     struct wdr f;
++    struct main_state ms;
++    struct block_index tip;
++    bool active = false;
+     memset(&f, 0, sizeof(f));
+     TEST("wallet_diversified_receive: balance is held at the issued address") {
+         ASSERT(wdr_restore(&f));
+@@ -1299,7 +1303,7 @@ static int test_issued_address_balance(void)
+         const char *const addr[4] = { x, y, def, stolen };
+         const char *const want[4] = { "3.00000000", "0.00000000",
+                                       "0.00000000", "0.00000000" };
+-        char blocked[32];
++        char blocked[128];
+         ASSERT(!wdr_balance(&f, x, -1, blocked, sizeof(blocked)));
+         ASSERT(wallet_readiness_initialize(f.w, WALLET_READINESS_PENDING, true, 42));
+         ASSERT(!wdr_balance(&f, x, -1, blocked, sizeof(blocked)));
+@@ -1311,9 +1315,84 @@ static int test_issued_address_balance(void)
+                 ASSERT_STR_EQ(got, want[which]);
+             }
+         }
++        /* A restored wallet can finish reading block bodies before its SQLite
++         * projection reaches that branch. Check the actual per-address RPC. */
++        main_state_init(&ms);
++        active = true;
++        block_index_init(&tip);
++        tip.nHeight = 201;
++        memset(tip.hashBlock.data, 0x45, sizeof(tip.hashBlock.data));
++        tip.phashBlock = &tip.hashBlock;
++        ASSERT(active_chain_install_tip_slot(&ms.chain_active, &tip));
++        rpc_wallet_set_state(f.w, &ms, f.dir, &f.ws, NULL, NULL);
++        wallet_rpc_context_set_node_db(&f.ndb);
++        uint8_t served[32];
++        memset(served, 0x46, sizeof(served));
++        tip_finalize_stage_set_authoritative_tip(200, served);
++        reducer_frontier_provable_tip_set(200);
++        const char *unavailable =
++            "Wallet balance unavailable: Sapling projection has no matching chain checkpoint";
++        ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, unavailable);
++        uint8_t prior[32];
++        memset(prior, 0x44, sizeof(prior));
++        ASSERT(node_db_sync_set_tip(&f.ndb, prior, 199));
++        ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, unavailable);
++        ASSERT(node_db_sync_set_tip(&f.ndb, prior, 200));
++        ASSERT(!wdr_balance(&f, x, 0, blocked, sizeof(blocked)));
++        ASSERT(node_db_sync_set_tip(&f.ndb, tip.hashBlock.data, tip.nHeight));
++        ASSERT(!wdr_balance(&f, x, 0, blocked, sizeof(blocked)));
++        ASSERT(node_db_sync_set_tip(&f.ndb, served, 200));
++        ASSERT(wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, "3.00000000");
++        ASSERT(wdr_balance(&f, x, 102, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, "0.00000000");
++        /* The durable height is a signed 64-bit blob. Neither narrowing nor a
++         * prefix match is evidence for an exact height/hash checkpoint. */
++        const int64_t wide_height = INT64_C(4294967496);
++        ASSERT(node_db_state_set_int(&f.ndb, "sync_projection_tip_height", wide_height));
++        bool wide_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
++        int64_t expected_height = 200;
++        uint8_t long_height[sizeof(expected_height) + 1] = {0};
++        memcpy(long_height, &expected_height, sizeof(expected_height));
++        ASSERT(node_db_state_set(&f.ndb, "sync_projection_tip_height",
++                                 long_height, sizeof(long_height)));
++        bool long_height_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
++        ASSERT(node_db_sync_set_tip(&f.ndb, served, 200));
++        uint8_t long_hash[sizeof(served) + 1] = {0};
++        memcpy(long_hash, served, sizeof(served));
++        ASSERT(node_db_state_set(&f.ndb, "sync_projection_tip_hash", long_hash, sizeof(long_hash)));
++        bool long_hash_accepted = wdr_balance(&f, x, 1, blocked, sizeof(blocked));
++        printf("  malformed checkpoint returned amount: wide height=%d, long height=%d, long hash=%d\n",
++               wide_accepted, long_height_accepted, long_hash_accepted);
++        ASSERT(!wide_accepted && !long_height_accepted && !long_hash_accepted);
++        ASSERT_STR_EQ(blocked, "Wallet balance unavailable: database read failed");
++        int decoded_height = 0;
++        ASSERT(node_db_state_delete(&f.ndb, "sync_projection_tip_height"));
++        ASSERT(node_db_sync_get_tip_height_checked(&f.ndb, &decoded_height));
++        ASSERT_EQ(decoded_height, -1);
++        ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        const int64_t endpoints[] = { -2, -1, INT32_MAX };
++        const bool valid[] = { false, true, true };
++        for (size_t i = 0; i < sizeof(endpoints) / sizeof(endpoints[0]); ++i) {
++            ASSERT(node_db_state_set_int(&f.ndb, "sync_projection_tip_height", endpoints[i]));
++            ASSERT_EQ(node_db_sync_get_tip_height_checked(&f.ndb, &decoded_height), valid[i]);
++            ASSERT_EQ(decoded_height, valid[i] ? (int)endpoints[i] : -1);
++            ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        }
++        ASSERT(node_db_sync_set_tip(&f.ndb, served, 200));
++        ASSERT(wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, "3.00000000");
+         memory_cleanse(&acct, sizeof(acct));
+         PASS();
+     } _test_next:;
++    if (active) {
++        tip_finalize_stage_test_reset();
++        reducer_frontier_provable_tip_reset();
++        rpc_wallet_set_state(f.w, NULL, f.dir, &f.ws, NULL, NULL);
++        main_state_free(&ms);
++    }
+     wdr_use_system_rng();
+     wdr_teardown(&f);
+     return failures;

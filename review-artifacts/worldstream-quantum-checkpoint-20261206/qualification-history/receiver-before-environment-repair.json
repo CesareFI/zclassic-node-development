@@ -237,4 +237,877 @@
     {
       "group": "test_make_lint_gates_realroot",
       "phase": "general",
-      "
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_source_identity_authority",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_explorer_index_unwind",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_semantic_sensor",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_create_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_models",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_land_shard_04",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_pallas_constant_time",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_commons_package_tests",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_scale",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_07",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_devagent_worker",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_task_document",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_fork",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_open_selected",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_dht_service",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_get",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_dev_objects",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_fleet_board",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_bundle",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_create_shard_04",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_proof_remote_command",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_build_fabric_shard_04",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_host_worker",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_front_door",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_test_group_selector",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_research_freeze_node",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 1,
+      "signal": 0
+    },
+    {
+      "group": "test_code_have",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_slhdsa",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_swarm_net_shard_03",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_store_buyer",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_semantic_consumer_live",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_rom_fetch_controller",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_devagent_ticketkey",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_seed",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_replay_canary_verdict",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_sapling_proving_pair",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_swarm_net_shard_05",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_projection_integrity",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_ed25519_differential",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_package_resident_record",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_edit",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_boot_phase",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_kept_journey",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_rom_fetch",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_research_maturity_node",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_add",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_ironwood_node_e2e",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_host_gc",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_machine_shell",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_plugin_store",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_persistence_cycle",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_node_db_catchup_service",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_devagent_worker_guards",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_e2e_regtest",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_tx_matrix_regtest",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_semantic_manifest",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_pair_renew",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_heavy_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_create_shard_02",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_receive",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_backup",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_vcs_devloop",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_lock_shielded",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_onion_pair_watch_live",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_transaction_intent",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_lab",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_contrib_inbox",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wiki_docs_install",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_incremental",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_build_fabric_attach",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_sem_replay",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_consensus_state_snapshot_export",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_create_shard_03",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_sqlite",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_leaf_smoke",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_native_spend_proof",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_06",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_bn254_engine_parity",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_testcache",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_build_fabric_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_ops_slot_install",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_rpc",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_dev_shard_03",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_rvmachine_snapshot",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_seed",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_utxo_apply_ironwood_session",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_job",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_shadow_select",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_history_receive",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_utxo_mirror_sync",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_consensus_state_producer_receipt",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_diversified_receive",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_stopwatch_peer_gate",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_heavy_02",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_z23wallet",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zslp_ledger",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_wallet_send_once",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_task_update_offer",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_fleet_objectives",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_verifier_images",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_character_sheet",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_mutation_campaign_cli",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_verify",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_process_group_exec",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_snapshot_install_recovery",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_groth16_selfverify",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_package_local",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_launch",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_08",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_fast_plan",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_inventory_schema",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_codeindex_pages_bounds",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_devagent_muse_run",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_loop_tick",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_plugin_run",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_action_root",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_app_share",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_devloop_early",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_utxo_recovery_service",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_onion_bootstrap",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_ironwood_bundle_auth",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_build_fabric_shard_02",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_pv_lookahead",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_read_leaf_no_datadir_write",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    }
+  ]
+}
