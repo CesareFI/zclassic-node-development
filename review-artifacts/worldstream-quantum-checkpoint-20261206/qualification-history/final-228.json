@@ -1,0 +1,31 @@
+{
+  "source": "c04690bd117a69df095f240d08b214564f2827f4",
+  "base": "0b37bfbb74a81b386526b569ce7790d22923f574",
+  "tree": "cfc592291b1e006206c0d5d38f74bf9704254a1e",
+  "invocation": {
+    "argv": [
+      "make",
+      "-j4",
+      "CC=clang",
+      "CXX=clang++",
+      "agent-verify",
+      "ONLY=@changed",
+      "AGENT_VERIFY_BASE=0b37bfbb74a81b386526b569ce7790d22923f574"
+    ],
+    "exit": 2,
+    "seconds": 1219.36
+  },
+  "verdict_lines": [
+    "SUITE VERDICT mode=cold groups_total=1768 groups_ran=228 groups_cached=0 groups_gated=1540 groups_failed=0 self_skips=11 env_unobserved=0 load_flaky=0 toolkey=e61a83c99dd9",
+    "ALL TESTS PASSED \u2014 0/228 groups failed, 11 skipped (642.7s wall, 4 workers) [--exact filtered]"
+  ],
+  "completed_attempt_intervals": 228,
+  "nonzero_intervals": [],
+  "test_log_sha256": "4b9438e0f11f66b98fd2a579005118a0122d4127949c8d2a1db1ededcdb6343f",
+  "lint_log_sha256": "53edf340f3a74d06dedb23e09585f2c45f9011544ed597171ea1987cb2176020",
+  "lint_detail": [
+    "engine/controllers/src/blockchain_controller_blocks.c:304:        return -1;",
+    "FAIL: silent error returns found in controllers (use LOG_ERR/LOG_RETURN, prev-line fprintf, or mark // raw-return-ok:<reason>)"
+  ],
+  "native_receipt_sha256": "d9bf189ec96ca4e6858ce6424172c54885858ff75ca9e535d9a2b1ab6fdfa29d"
+}

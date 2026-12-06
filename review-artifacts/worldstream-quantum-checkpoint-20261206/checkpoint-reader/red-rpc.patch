@@ -1,0 +1,48 @@
+diff --git a/tests/harness/src/test_wallet_diversified_receive.c b/tests/harness/src/test_wallet_diversified_receive.c
+index c38189f02..336a3542b 100644
+--- a/tests/harness/src/test_wallet_diversified_receive.c
++++ b/tests/harness/src/test_wallet_diversified_receive.c
+@@ -1266,6 +1266,9 @@ static int test_issued_address_balance(void)
+ {
+     int failures = 0;
+     struct wdr f;
++    struct main_state ms;
++    struct block_index tip;
++    bool active = false;
+     memset(&f, 0, sizeof(f));
+     TEST("wallet_diversified_receive: balance is held at the issued address") {
+         ASSERT(wdr_restore(&f));
+@@ -1311,9 +1314,33 @@ static int test_issued_address_balance(void)
+                 ASSERT_STR_EQ(got, want[which]);
+             }
+         }
++        /* A restored wallet can finish reading block bodies before its SQLite
++         * projection reaches that branch. Check the actual per-address RPC. */
++        main_state_init(&ms);
++        active = true;
++        block_index_init(&tip);
++        tip.nHeight = 200;
++        memset(tip.hashBlock.data, 0x45, sizeof(tip.hashBlock.data));
++        tip.phashBlock = &tip.hashBlock;
++        ASSERT(active_chain_install_tip_slot(&ms.chain_active, &tip));
++        rpc_wallet_set_state(f.w, &ms, f.dir, &f.ws, NULL, NULL);
++        wallet_rpc_context_set_node_db(&f.ndb);
++        uint8_t prior[32];
++        memset(prior, 0x44, sizeof(prior));
++        ASSERT(node_db_sync_set_tip(&f.ndb, prior, 199));
++        ASSERT(!wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT(node_db_sync_set_tip(&f.ndb, prior, 200));
++        ASSERT(!wdr_balance(&f, x, 0, blocked, sizeof(blocked)));
++        ASSERT(node_db_sync_set_tip(&f.ndb, tip.hashBlock.data, 200));
++        ASSERT(wdr_balance(&f, x, 1, blocked, sizeof(blocked)));
++        ASSERT_STR_EQ(blocked, "3.00000000");
+         memory_cleanse(&acct, sizeof(acct));
+         PASS();
+     } _test_next:;
++    if (active) {
++        rpc_wallet_set_state(f.w, NULL, f.dir, &f.ws, NULL, NULL);
++        main_state_free(&ms);
++    }
+     wdr_use_system_rng();
+     wdr_teardown(&f);
+     return failures;

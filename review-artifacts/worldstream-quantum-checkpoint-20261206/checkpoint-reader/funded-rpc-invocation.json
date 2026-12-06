@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "funded-rpc.py",
+    "build/bin/z23",
+    "<fresh-disposable-case>",
+    "<existing-admitted-recovery-child>",
+    "<pinned-public-sapling-pair>"
+  ],
+  "calls": 136,
+  "cleanup_errors": 0,
+  "command_exit": 0,
+  "driver_original_sha256": "77b84c9d24562d2f00324981c65d072bd7ec364dddcf70c0856f3794b6419218",
+  "driver_redacted_listing_sha256": "5d9233c092899aa3cbc36b056c2ae96b25e32010d63ddc21019de6a703c87109",
+  "live_executable": "build/bin/z23",
+  "live_executable_sha256": "db3349c0ef773eedbf6bb68abf90b5e168d15967cb7c800676b4f6901e32341d",
+  "offline_setup_executable": "qualified b06c37dd build/bin/z23",
+  "offline_setup_sha256": "8f1f7795106e6754966a5c7180d797eeb532d267c726a432d8410b69ffb7ffbf",
+  "reason_for_offline_setup_binary": "Create/restore the synthetic wallets using the previously qualified network chooser. Every daemon, chain operation and live RPC under observation used the exact 0b64 candidate.",
+  "runner": "existing admitted non-root z23dev executor and its case-access guard. Account paths and host identifiers are redacted.",
+  "source": "0b64b30fd7991ba619a010f969dbd4348b47e257",
+  "source_tree": "a68de51ffe47507cb1a15a8c0bbba5c26c998dde",
+  "spend_attempts": 0
+}

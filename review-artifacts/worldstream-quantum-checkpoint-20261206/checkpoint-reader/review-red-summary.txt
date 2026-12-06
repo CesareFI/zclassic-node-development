@@ -1,0 +1,5 @@
+wallet_diversified_receive: leaf reply is exactly {address}... 2026-12-06T06:56:49Z ERROR [native.wallet] contexts/wallet/controllers/src/wallet_native_handlers.c:301 wnh_fail(): SHIELDED_RECEIVE_FAILED: Error: failed to record the address index origin=wallet_native_handlers.c:301
+  malformed checkpoint returned amount: wide height=1, long height=1, long hash=1
+FAIL at tests/harness/src/test_wallet_diversified_receive.c:1369 (!wide_accepted && !long_height_accepted && !long_hash_accepted)
+make[1]: *** [Makefile:6265: t-fast-exact-locked] Error 3
+make: *** [Makefile:6255: t-fast-exact] Error 2

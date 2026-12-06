@@ -1,0 +1,14 @@
+{
+  "candidate": "1c59bb4a789a70241c70dabaeda5f9fa366886a4",
+  "command": [
+    "make",
+    "-j4",
+    "CC=clang",
+    "CXX=clang++",
+    "agent-verify",
+    "ONLY=@changed",
+    "AGENT_VERIFY_BASE=0b37bfbb74a81b386526b569ce7790d22923f574"
+  ],
+  "exit": 0,
+  "seconds": 1407.33
+}

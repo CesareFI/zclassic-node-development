@@ -1,0 +1,22 @@
+{
+  "suite": "SUITE VERDICT mode=cached groups_total=1768 groups_ran=68 groups_cached=160 groups_gated=1540 groups_failed=0 self_skips=11 env_unobserved=0 load_flaky=0 toolkey=e61a83c99dd9",
+  "harness_result": "ALL TESTS PASSED (CACHED) \u2014 0/228 groups failed, 11 skipped (439.9s wall, 4 workers) [--exact filtered]",
+  "skip_rows": [
+    "- test_onion_bootstrap: 1 skip marker(s)",
+    "- test_shielded_payment_gate: 1 skip marker(s)",
+    "- test_store_e2e_gate: 1 skip marker(s)",
+    "- test_store_e2e_shielded: 1 skip marker(s)",
+    "- test_fleet_board: 1 skip marker(s)",
+    "- test_os_sandbox: 1 skip marker(s)",
+    "- test_reducer_block_ingest_gate: 1 skip marker(s)",
+    "- test_shielded_receive_slice: 1 skip marker(s)",
+    "- test_shielded_receive_persist: 1 skip marker(s)",
+    "- test_parity_slice: 1 skip marker(s)",
+    "- test_shielded_spend_slice: 1 skip marker(s)"
+  ],
+  "group_processes_completed": 68,
+  "nonzero_attempts": 0,
+  "fresh_groups_with_skip_markers": 11,
+  "fresh_groups_with_zero_exit_and_no_skip": 57,
+  "recorded_fresh_intervals": 68
+}

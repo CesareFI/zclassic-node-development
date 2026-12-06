@@ -1,0 +1,100 @@
+[
+  {
+    "modified_members": [],
+    "omitted_members": [
+      "SHA256SUMS"
+    ],
+    "policy": "Host paths and account identifiers redacted. Screenshots and private intake receipts omitted. Public source and bundle bytes retained. Hashes of executed drivers refer to privately retained originals. Published path-redacted scripts are listings. Live experiment replay additionally requires an admitted disposable-fixture executor and its case restriction helper. The public packet alone cannot reproduce those controls.",
+    "retained_archive": "worldstream-precheck-8b09f2fd-qualified.tar.gz/initial-evidence.tar.gz",
+    "retained_archive_bytes": 23914,
+    "retained_archive_sha256": "a12a8094c379eed59636e486fb754785622179270c6e0b03de0c861ac3f6c64b"
+  },
+  {
+    "modified_members": [
+      {
+        "original_bytes": 23914,
+        "original_sha256": "a12a8094c379eed59636e486fb754785622179270c6e0b03de0c861ac3f6c64b",
+        "path": "initial-evidence.tar.gz"
+      }
+    ],
+    "omitted_members": [
+      "SHA256SUMS"
+    ],
+    "policy": "Host paths and account identifiers redacted. Screenshots and private intake receipts omitted. Public source and bundle bytes retained. Hashes of executed drivers refer to privately retained originals. Published path-redacted scripts are listings. Live experiment replay additionally requires an admitted disposable-fixture executor and its case restriction helper. The public packet alone cannot reproduce those controls.",
+    "retained_archive": "worldstream-precheck-8b09f2fd-qualified.tar.gz",
+    "retained_archive_bytes": 46261,
+    "retained_archive_sha256": "0ed27265681f1b73eac132b7b497e7a5eb49a3389b3dd90fd1a4d944af51a7c6"
+  },
+  {
+    "modified_members": [
+      {
+        "original_bytes": 367,
+        "original_sha256": "cac0a3338b1b50545fa859dc7b505a90b9ef7d2aa7a0c999319baef68260665f",
+        "path": "git-verify.txt"
+      },
+      {
+        "original_bytes": 2388,
+        "original_sha256": "e641ae6876ac6ec781c171c8c1834f56a9f8ac170d3a791ad3f3c13ef78f410a",
+        "path": "predecessor-readback.jsonl"
+      }
+    ],
+    "omitted_members": [
+      "SHA256SUMS"
+    ],
+    "policy": "Host paths and account identifiers redacted. Screenshots and private intake receipts omitted. Public source and bundle bytes retained. Hashes of executed drivers refer to privately retained originals. Published path-redacted scripts are listings. Live experiment replay additionally requires an admitted disposable-fixture executor and its case restriction helper. The public packet alone cannot reproduce those controls.",
+    "retained_archive": "worldstream-wallet-confirmation-1c59bb4a.tar.gz",
+    "retained_archive_bytes": 25821,
+    "retained_archive_sha256": "2e2db94bd73c9a763650cb2145f4f29c2e52386c3f6c028936304e3d28f7d98a"
+  },
+  {
+    "modified_members": [
+      {
+        "original_bytes": 2882,
+        "original_sha256": "2fa7910aad85e9582fd34427937c0a15aea62acb21bc4518441c9c57b01d4c10",
+        "path": "README.md"
+      },
+      {
+        "original_bytes": 452,
+        "original_sha256": "bdf7f557a1e4460fc3f7eda4d996b1f6a3b585891a32473c75f547214891aa78",
+        "path": "invocation.json"
+      },
+      {
+        "original_bytes": 7963,
+        "original_sha256": "5822f0acd56c2afa8390ad06d8603661927d010675121b4cf5d2ca0961312af0",
+        "path": "observations.json"
+      },
+      {
+        "original_bytes": 24852,
+        "original_sha256": "c3f897183eb5650f2e46c371e48cd159c6ed5e97f41ed20649294633740511ca",
+        "path": "sapling-recovery-control.py"
+      }
+    ],
+    "omitted_members": [
+      "SHA256SUMS"
+    ],
+    "policy": "Host paths and account identifiers redacted. Screenshots and private intake receipts omitted. Public source and bundle bytes retained. Hashes of executed drivers refer to privately retained originals. Published path-redacted scripts are listings. Live experiment replay additionally requires an admitted disposable-fixture executor and its case restriction helper. The public packet alone cannot reproduce those controls.",
+    "retained_archive": "worldstream-sapling-recovered-f7970970.tar.gz",
+    "retained_archive_bytes": 12229,
+    "retained_archive_sha256": "0c4a44de8c4d415509027923cfccc74b7355ebda9c0eb604ac1787a15f6c7aed"
+  },
+  {
+    "modified_members": [
+      {
+        "original_bytes": 937,
+        "original_sha256": "74ce8eced171bea3456b35f716fad518cdc8876d9784cf60a55c88d352b3e40e",
+        "path": "first-placement-run.json"
+      },
+      {
+        "original_bytes": 374,
+        "original_sha256": "8c739697d385e612e598d05bed17b825717733e2040f41511f0d988be7b9e9de",
+        "path": "git-verify.txt"
+      },
+      {
+        "original_bytes": 31221,
+        "original_sha256": "203f100b6d0272c4e90268de17672015907c5e090f306b29235741378fadbe63",
+        "path": "local-placement-fixture.py"
+      },
+      {
+        "original_bytes": 446,
+        "original_sha256": "23a47e573e2358c7fe42edeb83b669f31e1c51cd8ace67c6173ed23039e62ac8",
+        "path": "sender-invoca

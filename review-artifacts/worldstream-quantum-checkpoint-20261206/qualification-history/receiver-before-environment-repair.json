@@ -1,0 +1,240 @@
+{
+  "utc_before_stop": "2026-12-05T18:28:36.351718+00:00",
+  "candidate": "6d072d73883e66226795b4e1209007ad7cb75a73",
+  "selection": 1753,
+  "completed_unique_groups": 155,
+  "completed_attempt_intervals": 155,
+  "observed_nonzero": [
+    {
+      "group": "test_dev_land_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 1,
+      "signal": 0
+    },
+    {
+      "group": "test_research_freeze_node",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 1,
+      "signal": 0
+    }
+  ],
+  "complete_suite_verdict": false,
+  "runtime_log_observed_bytes": 133856,
+  "runtime_log_prefix_sha256": "ceee174bccb3ab18794ca932002f66210504b650470b50d46741609c7ebbfaba",
+  "rows": [
+    {
+      "group": "test_kill9_recovery",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_02",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_03",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_05",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_command_registry_latency",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_selector_exclusive_fixture",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_vcs_core",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_golden_dev_cycle",
+      "phase": "exclusive",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_07",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_05",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_08",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_01",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_02",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_03",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_04",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_shard_06",
+      "phase": "quiet-lint",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_resident_launch_contract",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_04",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_impact_composition_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_binary_ab_fallback",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_platform_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_swarm_net_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_land_shard_03",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_land_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 1,
+      "signal": 0
+    },
+    {
+      "group": "test_dev_land_shard_02",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_registry",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_dev_shard_01",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_zcode_package_dev_shard_02",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_fastobj_carrier",
+      "phase": "general",
+      "attempt": 1,
+      "exit": 0,
+      "signal": 0
+    },
+    {
+      "group": "test_make_lint_gates_realroot",
+      "phase": "general",
+      "

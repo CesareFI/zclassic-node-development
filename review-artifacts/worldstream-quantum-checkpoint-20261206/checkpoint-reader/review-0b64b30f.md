@@ -1,0 +1,9 @@
+# Independent exact-source review, 6 December 2026 07:01 UTC
+
+APPROVED for the bounded attached Sapling address checkpoint repair on 0b64b30fd7991ba619a010f969dbd4348b47e257, direct parent 46507f3e72927308389a556cb8f08a6364a83b4d, upstream/import prerequisite a7767da3a087cc3fd7198554e5d43e63ce135c03, tree a68de51ffe47507cb1a15a8c0bbba5c26c998dde.
+
+The non-author reviewer independently decoded the 10,668-byte Git bundle (SHA-256 b56da8c105fd99f2f51e9cea10b3ab4f39a64899a3d8f6769bc6289a5b5c39fd). It carries both commits and requires the declared upstream prerequisite. The reviewer reconstructed all three final blobs from pinned upstream and pack deltas and compared with final.patch, resulting blob prefixes 4b1f1771, f296a312, 1736c46a.
+
+The expected-width-plus-one buffers reject overlong prefixes. Lengths are checked before copying. The signed height is checked in [-1, INT_MAX] before narrowing. Genuine absence and stored -1 preserve the API. Read failures leave output height -1 and malformed hash leaves its output untouched. The reviewer checked existing boot and fork/unwind callers consume the return. The three previously accepted malformed-checkpoint cases have a real pre-correction RPC failure receipt. Successor asserts all three refusals, retains lag/wrong-hash/lookahead/matching controls and confirms restored valid balance. The added endpoint assertions cover -2, -1, INT32_MAX and absence. Recursive key locking and separation of progress-store and wallet database snapshots are appropriate.
+
+No further source blocker was found. This was source review with zero product executions. Empty/NULL height handling was inspected without a dedicated regression. The reviewer did not qualify an exact-candidate funded restore, reorg interleaving, cold durable fallback or per-key history completeness. Those limits remain explicit. No maintainer acceptance or landing verdict.

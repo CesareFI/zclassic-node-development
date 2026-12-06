@@ -1,0 +1,2 @@
+  malformed checkpoint returned amount: wide height=0, long height=0, long hash=0
+SUITE VERDICT mode=cold groups_total=1769 groups_ran=2 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d

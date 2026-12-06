@@ -1,0 +1,25 @@
+{
+  "candidate": "6d072d73883e66226795b4e1209007ad7cb75a73",
+  "gate": "interrupted, final verdict unobserved",
+  "selected": 1753,
+  "completed_unique_groups": 159,
+  "completed_intervals": 159,
+  "observed_nonzero": [
+    {
+      "group": "test_dev_land_shard_01",
+      "phase": "general",
+      "attempt": "1",
+      "exit_code": "1",
+      "signal": "0"
+    },
+    {
+      "group": "test_research_freeze_node",
+      "phase": "general",
+      "attempt": "1",
+      "exit_code": "1",
+      "signal": "0"
+    }
+  ],
+  "retained_log_sha256": "17ff00ab1ffac753dbbff57be89072b4afe62b26f843e64a2b22d166b40738c1",
+  "bytes": 135330
+}

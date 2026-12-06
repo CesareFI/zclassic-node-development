@@ -1,0 +1,45 @@
+{
+  "observed_utc": "2026-12-06T08:18:17Z",
+  "state": "PUBLISH-BLOCKED",
+  "repository": "CesareFI/zclassic-node-development",
+  "selected_branch": "review/worldstream-quantum-qualification-20261205",
+  "artifact_directory": "review-artifacts/worldstream-quantum-checkpoint-20261206",
+  "preserved_parent_commit": "e8b893e6d80de23fd45a97a85832a610d565222b",
+  "target_branch_readback": "404 absent at prior targeted readback; not modified",
+  "issue_2_readback": {
+    "comments_total": 418,
+    "latest_comment_id": 7437808980,
+    "latest_comment_url": "https://github.com/CesareFI/zclassic-node-development/issues/2#issuecomment-7437808980",
+    "checkpoint_comment_found": false,
+    "new_checkpoint_comments": 0
+  },
+  "established_github_connector": {
+    "accessible_installations": 0,
+    "repository_metadata_readable": true,
+    "previous_write_result": "HTTP 403 Resource not accessible by integration",
+    "write_attempted_this_turn": false
+  },
+  "missing_capability": "Effective Contents-write and Issues-write through the existing GitHub integration or its existing permitted publisher",
+  "public_commit_url": null,
+  "public_artifact_url": null,
+  "public_comment_url": null,
+  "existing_public_artifacts": [
+    "https://github.com/CesareFI/zclassic-node-development/tree/c61bd58ad2fd3d67da9f87037f193f23efb66f02/review-artifacts/worldstream-fleet-inventory-4c279220",
+    "https://github.com/CesareFI/zclassic-node-development/tree/36e93912f1236e4618b9cbb77cb5fa51709adc93/review-artifacts/worldstream-mcp-read-guidance-cb8d9456",
+    "https://github.com/CesareFI/zclassic-node-development/tree/5c86449faddbbeeca8b70ee0e429bd31dd5a52f9/review-artifacts/worldstream-contrib-handoff-guidance-512b94ff",
+    "https://github.com/CesareFI/zclassic-node-development/tree/e8b893e6d80de23fd45a97a85832a610d565222b/review-artifacts/worldstream-slhdsa256-bbf6eb1a"
+  ],
+  "funded_restore": {
+    "job": 70009,
+    "start_utc": "2026-12-06T08:00:29Z",
+    "end_utc": "2026-12-06T08:01:40Z",
+    "exit": 0,
+    "calls": 136,
+    "cleanup_errors": 0,
+    "lagged_projection_refusals": 2,
+    "matching_balance_reads": 2,
+    "restored_balance_zat": 300000000,
+    "restored_spends_attempted": 0
+  },
+  "snapshot_updated_utc": "2026-12-06T08:18:17Z"
+}

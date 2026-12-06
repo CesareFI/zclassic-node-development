@@ -1,0 +1,4 @@
+FAIL at tests/harness/src/test_wallet_diversified_receive.c:1331 (!wdr_balance(&f, x, 1, blocked, sizeof(blocked)))
+SUITE VERDICT mode=cold groups_total=1769 groups_ran=1 groups_cached=0 groups_gated=1768 groups_failed=1 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d
+make[1]: *** [Makefile:6265: t-fast-exact-locked] Error 1
+make: *** [Makefile:6255: t-fast-exact] Error 2

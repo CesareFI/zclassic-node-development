@@ -1,0 +1,96 @@
+{
+  "red-rpc": {
+    "log_sha256": "b86be2ac00731ee908d70aefff5b77db0d3aeefa0220b5abf49fe745760662ed",
+    "log_bytes": 133209,
+    "exit": "2",
+    "observations": [
+      "FAIL at tests/harness/src/test_wallet_diversified_receive.c:1331 (!wdr_balance(&f, x, 1, blocked, sizeof(blocked)))",
+      "SUITE VERDICT mode=cold groups_total=1769 groups_ran=1 groups_cached=0 groups_gated=1768 groups_failed=1 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d",
+      "make[1]: *** [Makefile:6265: t-fast-exact-locked] Error 1",
+      "make: *** [Makefile:6255: t-fast-exact] Error 2"
+    ]
+  },
+  "green-rpc": {
+    "log_sha256": "70a481e93351a11b84ff1ce6901575be23fab6486116ba093d85ff488246f90b",
+    "log_bytes": 78495,
+    "exit": "0",
+    "observations": [
+      "SUITE VERDICT mode=cold groups_total=1769 groups_ran=1 groups_cached=0 groups_gated=1768 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d"
+    ]
+  },
+  "focused-final": {
+    "log_sha256": "a5d00474a3e548326dd2cba618b5debee3be69fe081d59ed3cfadbd98da2b253",
+    "log_bytes": 78494,
+    "exit": "0",
+    "observations": [
+      "SUITE VERDICT mode=cold groups_total=1769 groups_ran=1 groups_cached=0 groups_gated=1768 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d"
+    ]
+  },
+  "review-red": {
+    "log_sha256": "9d07cedb9af2b9070fcd378106fcdac2ed384b0937590afa409f526d8f3bee51",
+    "log_bytes": 78883,
+    "exit": "2",
+    "observations": [
+      "  malformed checkpoint returned amount: wide height=1, long height=1, long hash=1",
+      "FAIL at tests/harness/src/test_wallet_diversified_receive.c:1369 (!wide_accepted && !long_height_accepted && !long_hash_accepted)",
+      "DIAGNOSTIC ONLY: group=test_wallet_diversified_receive failed=1; not acceptance evidence",
+      "make[1]: *** [Makefile:6265: t-fast-exact-locked] Error 3",
+      "make: *** [Makefile:6255: t-fast-exact] Error 2"
+    ]
+  },
+  "strict-focused": {
+    "log_sha256": "9676171ccd4ab25fbf37a0a06308b423bc9d344ad34a70a5d7f629cec4746c58",
+    "log_bytes": 555316,
+    "exit": "0",
+    "observations": [
+      "  malformed checkpoint returned amount: wide height=0, long height=0, long hash=0",
+      "SUITE VERDICT mode=cold groups_total=1769 groups_ran=2 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d"
+    ]
+  },
+  "strict-final-focused": {
+    "log_sha256": "6344a50c48b5261fa5a7838070fe3d6cc9e04c4e62aab9b8ee7359db46a486d9",
+    "log_bytes": 555672,
+    "exit": "0",
+    "observations": [
+      "  malformed checkpoint returned amount: wide height=0, long height=0, long hash=0",
+      "SUITE VERDICT mode=cold groups_total=1769 groups_ran=2 groups_cached=0 groups_gated=1767 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=770b549c9e3d"
+    ]
+  },
+  "product": {
+    "log_sha256": "65bfb59aa41d41b9335e990dab27d44228abec31d72adf70036011a0e39b33c7",
+    "log_bytes": 473,
+    "exit": "0",
+    "observations": []
+  },
+  "strict-product": {
+    "log_sha256": "fa2f7132574d0b6cdd6a7d84c5fbce24c7e858671f26212c828e04f24ef2ef0e",
+    "log_bytes": 473,
+    "exit": "0",
+    "observations": []
+  },
+  "exact_candidate": {
+    "commit": "0b64b30fd7991ba619a010f969dbd4348b47e257",
+    "parent": "46507f3e72927308389a556cb8f08a6364a83b4d",
+    "upstream": "a7767da3a087cc3fd7198554e5d43e63ce135c03",
+    "tree": "a68de51ffe47507cb1a15a8c0bbba5c26c998dde",
+    "binary_sha256": "db3349c0ef773eedbf6bb68abf90b5e168d15967cb7c800676b4f6901e32341d"
+  },
+  "pending": [
+    "custody-check",
+    "changed-file acceptance"
+  ],
+  "funded_restore": {
+    "start_utc": "2026-12-06T08:00:29Z",
+    "end_utc": "2026-12-06T08:01:40Z",
+    "exit": 0,
+    "calls": 136,
+    "cleanup_errors": 0,
+    "lagged_projection_refusals": 2,
+    "final_matching_balance_reads": 2,
+    "restored_balance_zat": 300000000,
+    "restored_spends_attempted": 0,
+    "live_binary_sha256": "db3349c0ef773eedbf6bb68abf90b5e168d15967cb7c800676b4f6901e32341d",
+    "fixture_setup_binary_sha256": "8f1f7795106e6754966a5c7180d797eeb532d267c726a432d8410b69ffb7ffbf",
+    "redacted_driver_listing_sha256": "5d9233c092899aa3cbc36b056c2ae96b25e32010d63ddc21019de6a703c87109"
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "task": "sender precheck registry",
+    "candidate": "8b09f2fd08b42734aa74eda11c3474cdd7c01a94",
+    "base": "d3fefed9e28031099b8975595d5b4acdb7258dd4",
+    "tree": "b8f63446e278b40358f7c18b03f489d032a0360b",
+    "paths": [
+      "tools/command/native_dev_land.c",
+      "tools/command/native_dev_land_precheck.c",
+      "tools/command/native_dev_land_precheck.h",
+      "tests/harness/src/test_dev_land_precheck.c"
+    ]
+  },
+  {
+    "task": "original wallet depth verdict",
+    "candidate": "c04690bd117a69df095f240d08b214564f2827f4",
+    "base": "0b37bfbb74a81b386526b569ce7790d22923f574",
+    "tree": "cfc592291b1e006206c0d5d38f74bf9704254a1e",
+    "job": 64394,
+    "aggregate_exit": 2,
+    "executed": 228,
+    "cached": 0,
+    "failed_groups": 0,
+    "internal_skips": 11
+  },
+  {
+    "task": "qualified wallet depth",
+    "candidate": "1c59bb4a789a70241c70dabaeda5f9fa366886a4",
+    "base": "0b37bfbb74a81b386526b569ce7790d22923f574",
+    "tree": "765a294be03371a078e6e634a271655e0aebbc97",
+    "job": 67612,
+    "aggregate_exit": 0,
+    "executed": 68,
+    "cached": 160,
+    "failed_groups": 0,
+    "internal_skips": 11,
+    "paths": [
+      "contexts/wallet/controllers/include/controllers/wallet_helpers.h",
+      "contexts/wallet/controllers/src/wallet_controller_history.c",
+      "contexts/wallet/controllers/src/wallet_helpers.c",
+      "engine/controllers/include/controllers/blockchain_controller.h",
+      "engine/controllers/src/blockchain_controller_blocks.c",
+      "tests/harness/src/test_rpc_ballot_integration.c",
+      "tests/harness/src/test_wallet_rescan_coverage.c",
+      "tests/harness/src/test_wallet_tx_matrix_regtest.c"
+    ]
+  },
+  {
+    "task": "wallet history after reconsider",
+    "candidate": "a769979686cde3cca14f8991d6994deed09c5450",
+    "base": "6255f9612f1c4d3439c98b9ad1fed546c6305970",
+    "tree": "f596de01f437d434a880128c913bda6075ebc6ab",
+    "paths": [
+      "contexts/wallet/models/include/models/wallet_tx.h",
+      "contexts/wallet/models/src/wallet_tx_reorg.c",
+      "engine/controllers/src/sync_controller_writers.c",
+      "tests/harness/src/test_simnet_wallet_reorg.c"
+    ]
+  },
+  {
+    "task": "release receiver and ordinary Sapling experiment source",
+    "candidate": "6d072d73883e66226795b4e1209007ad7cb75a73",
+    "base": "227b26bb794f96cf920735146803c44dd66ff790",
+    "tree": "d924eccc53265ab9a6daf211651c8f7733cd43e5",
+    "paths": [
+      "engine/composition/commands/ops.def",
+      "engine/composition/commands/zcode.def",
+      "tests/harness/src/test_command_input_bounds.c"
+    ]
+  },
+  {
+    "task": "standalone wallet network",
+    "candidate": "b06c37ddeb11e4e9cb66a712ad76ce4c2cc8736a",
+    "base": "ded27e36d9fd1472b91cbbba08929e2eed060d1d",
+    "tree": "4ea22bf5b86bd203ada41e66101a6492cfcc7ddd",
+    "paths": [
+      "contexts/wallet/controllers/src/wallet_recovery_native_handlers.c",
+      "tests/harness/src/test_wallet_create.c"
+    ]
+  },
+  {
+    "task": "initial balance checkpoint candidate",
+    "candidate": "46507f3e72927308389a556cb8f08a6364a83b4d",
+    "base": "a7767da3a087cc3fd7198554e5d43e63ce135c03",
+    "tree": "5e6fb0b64f485abdd58b3eafcc1370f70baae3b4",
+    "focused_job": 15914,
+    "focused_exit": 0,
+    "review": "CHANGES REQUESTED",
+    "additional_diagnostic_job": 81709,
+    "additional_diagnostic_exit": 2
+  },
+  {
+    "task": "corrected balance checkpoint candidate",
+    "candidate": "0b64b30fd7991ba619a010f969dbd4348b47e257",
+    "base": "46507f3e72927308389a556cb8f08a6364a83b4d",
+    "upstream_and_bundle_prerequisite": "a7767da3a087cc3fd7198554e5d43e63ce135c03",
+    "tree": "a68de51ffe47507cb1a15a8c0bbba5c26c998dde",
+    "job": 65752,
+    "focused_exit": 0,
+    "executed": 2,
+    "cached": 0,
+    "failed_groups": 0,
+    "internal_skips": 0,
+    "build_exit": 0,
+    "binary_sha256": "db3349c0ef773eedbf6bb68abf90b5e168d15967cb7c800676b4f6901e32341d",
+    "review": "APPROVED exact source, reviewer zero product executions",
+    "pending": [
+      "funded-restore verification",
+      "custody-check",
+      "changed-file acceptance"
+    ],
+    "paths": [
+      "contexts/wallet/controllers/src/wallet_shielded_controller.c",
+      "engine/controllers/src/sync_controller_writers.c",
+      "tests/harness/src/test_wallet_diversified_receive.c"
+    ],
+    "funded_restore_observer": {
+      "driver_sha256": "77b84c9d24562d2f00324981c65d072bd7ec364dddcf70c0856f3794b6419218",
+      "published_listing_sha256": "9df227040cdb6b3c0806117afb83e2b4d7525f16165257a8fc5b06cead45ab87",
+      "exit": 0,
+      "calls": 136,
+      "cleanup_errors": 0,
+      "projection_lag_refusals": 2,
+      "correct_balance_reads": 2,
+      "recovered_change_zat": 300000000,
+      "restored_spends_attempted": 0,
+      "offline_setup_executable": "b06c37ddeb11e4e9cb66a712ad76ce4c2cc8736a",
+      "live_node_and_rpc_executable": "0b64b30fd7991ba619a010f969dbd4348b47e257",
+      "event_receipt": "checkpoint-reader/funded-rpc-sanitized.json"
+    }
+  }
+]

@@ -1,0 +1,119 @@
+# PUBLIC SOURCE LISTING
+# Environment-specific paths and account identifiers are redacted. This listing is not directly runnable.
+"""Single-use ordinary regtest Sapling recovery control. No network downloads.
+
+Run under the admitted UID from the pinned source worktree. Arguments:
+node binary, fresh case directory, existing recovery-child guard, admitted public
+parameter-pair directory. The private case directory and all original files are
+retained. A timed-out send is unresolved and must be reconciled, never replayed.
+"""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import time
+from decimal import Decimal
+
+SOURCE = "0b64b30fd7991ba619a010f969dbd4348b47e257"
+BINARY_SHA = (Path("<PRIVATE_FIXTURE_PATH>23dev/work/quantum-independent-evidence-20261205/wallet-balance-view-evidence/product.sha256").read_text().split()[0])
+SETUP_BINARY = Path("<PRIVATE_FIXTURE_PATH>23dev/work/quantum-independent-evidence-20261205/phrase-network-checkout/build/bin/z23")
+SETUP_SHA = "8f1f7795106e6754966a5c7180d797eeb532d267c726a432d8410b69ffb7ffbf"
+CHECKPOINT_ERROR = "Wallet balance unavailable: Sapling projection has no matching chain checkpoint"
+GENESIS = "0575f78ee8dc057deee78ef691876e3be29833aaee5e189bb0459c087451305a"
+UNIT = Decimal(100000000)
+PINS = {
+    "sapling-spend.params": (47958396, "8e48ffd23abb3a5fd9c5589204f32d9c31285a04b78096ba40a79b75677efc13"),
+    "sapling-output.params": (3592860, "2f0ebbcbb9bb0bcffe95a397e7eba89c29eb4dde6191c339db88570e3f3fb0e4"),
+}
+
+if not __debug__ or os.geteuid() != 1001 or os.getuid() != 1001 or len(sys.argv) != 5:
+    raise SystemExit("requires an admitted UID 1001, ordinary python3 and exactly four arguments")
+binary = Path(sys.argv[1]).resolve(strict=True)
+case = Path(sys.argv[2]).absolute()
+guard = Path(sys.argv[3]).resolve(strict=True)
+pair = Path(sys.argv[4]).resolve(strict=True)
+approved_cases = Path("<PRIVATE_FIXTURE_PATH>23dev/work/quantum-independent-evidence-20261205/ordinary-wallet-control")
+if case.parent.resolve(strict=True) != approved_cases or case.name in (".", "..") or case.exists():
+    raise SystemExit("requires a fresh directory directly inside the admitted fixture root")
+if pair != Path("<PRIVATE_FIXTURE_PATH>stream-wallet-control.qWISEFg5/sapling-public-pair"):
+    raise SystemExit("expected the established public parameter intake")
+os.umask(0o077)
+case.mkdir(mode=0o700)
+capture = case / "operations"
+capture.mkdir()
+calls = 0
+used_ports = set()
+nodes = []
+phase = "admission"
+
+def record(step, **values):
+    row = json.dumps({"step": step, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                      **values}, sort_keys=True, default=str)
+    with (case / "progress.jsonl").open("a") as out:
+        print(row, file=out, flush=True)
+        os.fsync(out.fileno())
+    print(row, flush=True)
+
+
+def port():
+    for _ in range(12):
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            chosen = sock.getsockname()[1]
+            if chosen not in used_ports and chosen not in (28023, 28033):
+                used_ports.add(chosen)
+                return chosen
+    raise RuntimeError("no distinct synthetic loopback port")
+
+
+def parse(text):
+    try:
+        return json.loads(text, parse_float=Decimal)
+    except ValueError:
+        return text.strip()
+
+
+class FixtureNode:
+    def __init__(self, name):
+        self.name = name
+        self.home = case / name
+        self.home.mkdir()
+        self.dd = self.home / "datadir"
+        self.dd.mkdir()
+        self.cred = self.home / "cred"
+        self.cred.mkdir()
+        self.p2p, self.rpc = port(), port()
+        self.child = None
+        self.restrict_to = None
+        self.probe_recorded = False
+        nodes.append(self)
+
+    def prefix(self, executable=binary):
+        prefix = [str(guard), str(os.getpid())]
+        if self.restrict_to:
+            return prefix + ["restore", str(self.home), *map(str, self.restrict_to), str(executable)]
+        return prefix + ["fixture", str(executable)]
+
+    def env(self):
+        return {"HOME": str(self.home), "CREDENTIALS_DIRECTORY": str(self.cred),
+                "ZCL_CLI_TEST_NO_SERVICE_LOOKUP": "1", "PATH": "/usr/bin:/bin",
+                "LC_ALL": "C", "TMPDIR": str(self.home)}
+
+    def run(self, *args, data=None, soft=False, timeout=30):
+        global calls
+        calls += 1
+        # All RPC endpoints and cookies come from this synthetic profile only.
+        # The previously qualified offline selector creates the two correctly
+        # partitioned wallets. The candidate runs every daemon and live query.
+        offline_setup = args in (("core","wallet","create"),("core","wallet","recovery","restore"))
+        argv = self.prefix(SETUP_BINARY if offline_setup else binary) + ["-regtest", f"-datadir={self.dd}", f"-rpcport={self.rpc}", *args]
+        payload = None if data is None else json.dumps(data).encode()
+      

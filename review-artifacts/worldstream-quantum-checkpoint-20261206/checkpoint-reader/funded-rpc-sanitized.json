@@ -1,0 +1,159 @@
+{
+  "events": [
+    {
+      "binary_sha256": "db3349c0ef773eedbf6bb68abf90b5e168d15967cb7c800676b4f6901e32341d",
+      "driver_sha256": "77b84c9d24562d2f00324981c65d072bd7ec364dddcf70c0856f3794b6419218",
+      "network": "regtest -regtestshielded",
+      "scope": "local two-process",
+      "source": "0b64b30fd7991ba619a010f969dbd4348b47e257",
+      "step": "start",
+      "utc": "2026-12-06T08:00:29Z"
+    },
+    {
+      "operation": "open original node.db O_RDONLY and permitted public marker O_RDONLY",
+      "result": "fixture: abi=4 original open=-1 errno=13 backup open=ok",
+      "step": "restoration process access probe",
+      "utc": "2026-12-06T08:00:57Z"
+    },
+    {
+      "active_hash": "07ab2591b6da95a3c84b779f0098427333f9c13367f092bc9b33db012cc049e9",
+      "active_height": 123,
+      "change_rows": [
+        {
+          "marked_spent": false,
+          "value_zat": 300000000
+        }
+      ],
+      "elapsed_ms": 32,
+      "funding_rows": [
+        {
+          "marked_spent": false,
+          "value_zat": 500000000
+        }
+      ],
+      "hash_bytes": 32,
+      "hash_matches_display_order": false,
+      "hash_matches_reversed_display_order": false,
+      "height_bytes": 8,
+      "observation": "immediately after complete scan",
+      "projection_height": 70,
+      "step": "read-only projection snapshot",
+      "utc": "2026-12-06T08:01:05Z"
+    },
+    {
+      "balance_zat": null,
+      "block_hash": "05d1870b002ea61bb870d7e4da1316a6c99cfacbd3180b4598f0f40cf241af54",
+      "diagnostic": "Wallet balance unavailable: Sapling projection has no matching chain checkpoint",
+      "elapsed_ms": 128,
+      "exact_surviving_change": false,
+      "height": 123,
+      "notes": [
+        {
+          "amount_zat": 500000000,
+          "height": 102,
+          "txid": "83fc51a34184e16c8153cdbac6dcaffefdf5cf45b2b286fbfd2cffa634ffa35f"
+        },
+        {
+          "amount_zat": 300000000,
+          "height": 113,
+          "txid": "80b10df481c1b9bbfa50255bf8fbd8f4144ffed43ab14e849d0435fc941455c6"
+        }
+      ],
+      "observation": "immediately after complete scan",
+      "outcome": "checkpoint unavailable",
+      "peer_count": 1,
+      "rpc_exit": 1,
+      "step": "view sample",
+      "utc": "2026-12-06T08:01:06Z"
+    },
+    {
+      "active_hash": "07ab2591b6da95a3c84b779f0098427333f9c13367f092bc9b33db012cc049e9",
+      "active_height": 123,
+      "change_rows": [
+        {
+          "marked_spent": false,
+          "value_zat": 300000000
+        }
+      ],
+      "elapsed_ms": 3030,
+      "funding_rows": [
+        {
+          "marked_spent": false,
+          "value_zat": 500000000
+        }
+      ],
+      "hash_bytes": 32,
+      "hash_matches_display_order": false,
+      "hash_matches_reversed_display_order": false,
+      "height_bytes": 8,
+      "observation": "same process at 3 seconds",
+      "projection_height": 70,
+      "step": "read-only projection snapshot",
+      "utc": "2026-12-06T08:01:08Z"
+    },
+    {
+      "balance_zat": null,
+      "block_hash": "05d1870b002ea61bb870d7e4da1316a6c99cfacbd3180b4598f0f40cf241af54",
+      "diagnostic": "Wallet balance unavailable: Sapling projection has no matching chain checkpoint",
+      "elapsed_ms": 3123,
+      "exact_surviving_change": false,
+      "height": 123,
+      "notes": [
+        {
+          "amount_zat": 500000000,
+          "height": 102,
+          "txid": "83fc51a34184e16c8153cdbac6dcaffefdf5cf45b2b286fbfd2cffa634ffa35f"
+        },
+        {
+          "amount_zat": 300000000,
+          "height": 113,
+          "txid": "80b10df481c1b9bbfa50255bf8fbd8f4144ffed43ab14e849d0435fc941455c6"
+        }
+      ],
+      "observation": "same process at 3 seconds",
+      "outcome": "checkpoint unavailable",
+      "peer_count": 1,
+      "rpc_exit": 1,
+      "step": "view sample",
+      "utc": "2026-12-06T08:01:09Z"
+    },
+    {
+      "active_hash": "07ab2591b6da95a3c84b779f0098427333f9c13367f092bc9b33db012cc049e9",
+      "active_height": 123,
+      "change_rows": [
+        {
+          "marked_spent": false,
+          "value_zat": 300000000
+        }
+      ],
+      "elapsed_ms": 10027,
+      "funding_rows": [
+        {
+          "marked_spent": true,
+          "value_zat": 500000000
+        }
+      ],
+      "hash_bytes": 32,
+      "hash_matches_display_order": false,
+      "hash_matches_reversed_display_order": true,
+      "height_bytes": 8,
+      "observation": "same process at 10 seconds",
+      "projection_height": 123,
+      "step": "read-only projection snapshot",
+      "utc": "2026-12-06T08:01:15Z"
+    },
+    {
+      "balance_zat": 300000000,
+      "block_hash": "05d1870b002ea61bb870d7e4da1316a6c99cfacbd3180b4598f0f40cf241af54",
+      "diagnostic": null,
+      "elapsed_ms": 10106,
+      "exact_surviving_change": true,
+      "height": 123,
+      "notes": [
+        {
+          "amount_zat": 300000000,
+          "height": 113,
+          "txid": "80b10df481c1b9bbfa50255bf8fbd8f4144ffed43ab14e849d0435fc941455c6"
+        }
+      ],
+      "observation": "same proc
