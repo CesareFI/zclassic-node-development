@@ -1,0 +1,13 @@
+diff --git a/tests/harness/src/test_fleet_board.c b/tests/harness/src/test_fleet_board.c
+index f27d73e9a..7824033bf 100644
+--- a/tests/harness/src/test_fleet_board.c
++++ b/tests/harness/src/test_fleet_board.c
+@@ -3708,7 +3708,7 @@ static void *fb_pull_thread_main(void *ctx)
+ static bool fb_pull_threads_run(const uint8_t id[32])
+ {
+     pthread_t threads[FB_PULL_TEST_THREADS];
+-    struct fb_pull_thread_case tests[FB_PULL_TEST_THREADS] = {{0}};
++    struct fb_pull_thread_case tests[FB_PULL_TEST_THREADS] = {0};
+     size_t started = 0;
+     bool ok = true;
+     for (unsigned i = 0; i < FB_PULL_TEST_THREADS; i++) {
