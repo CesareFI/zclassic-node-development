@@ -1,0 +1,5 @@
+The bundle contains this ref:
+bc4db5966dafe45a572ca14bbc3ee982a028a3fd HEAD
+The bundle requires this ref:
+62bd6a603155b3997ef4f925d2fae1a168340c50 
+The bundle uses this hash algorithm: sha1
