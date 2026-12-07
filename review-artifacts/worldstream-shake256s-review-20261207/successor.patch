@@ -1,0 +1,47 @@
+diff --git a/platform/modules/slhdsa/tests/test_slhdsa.c b/platform/modules/slhdsa/tests/test_slhdsa.c
+index df4ccc6af..5619b333e 100644
+--- a/platform/modules/slhdsa/tests/test_slhdsa.c
++++ b/platform/modules/slhdsa/tests/test_slhdsa.c
+@@ -217,6 +217,26 @@ static int run_sign(char **t, int ntok)
+     return 0;
+ }
+ 
++/* The two pinned group 29 cases must each reach the external verifier. */
++static bool verified_tc399, rejected_tc393;
++
++static int check_group29_case(char **t, enum zcl_slhdsa_param param, size_t sig_len,
++                              enum zcl_slhdsa_status status)
++{
++    const bool positive = strcmp(t[2], "29-399") == 0;
++    if (!positive && strcmp(t[2], "29-393") != 0)
++        return 0;
++    bool *seen = positive ? &verified_tc399 : &rejected_tc393;
++    CHECK(!*seen);
++    CHECK(param == ZCL_SLHDSA_SHAKE_256S);
++    CHECK(strcmp(t[3], "external") == 0);
++    CHECK(strcmp(t[4], positive ? "1" : "0") == 0);
++    CHECK(sig_len == zcl_slhdsa_signature_size(param));
++    CHECK(status == (positive ? ZCL_SLHDSA_OK : ZCL_SLHDSA_ERR_VERIFY));
++    *seen = true;
++    return 0;
++}
++
+ static int run_verify(char **t, int ntok)
+ {
+     enum zcl_slhdsa_param param;
+@@ -244,6 +264,7 @@ static int run_verify(char **t, int ntok)
+                                                       : ZCL_SLHDSA_ERR_LENGTH;
+         CHECK(st == expect);
+     }
++    CHECK(check_group29_case(t, param, l.sig, st) == 0);
+     passes[2][pi]++;
+     return 0;
+ }
+@@ -294,6 +315,7 @@ static int check_vectors(void)
+             printf("acvp %-6s SHAKE-%s: %u vectors passed\n", kind_name[k],
+                    param_name[p], passes[k][p]);
+         }
++    CHECK(verified_tc399 && rejected_tc393);
+     CHECK(records == passes[0][0] + passes[0][1] + passes[1][0] + passes[1][1] +
+                          passes[0][2] + passes[1][2] + passes[2][0] +
+                          passes[2][1] + passes[2][2]);
