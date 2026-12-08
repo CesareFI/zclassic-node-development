@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "bytes": 5638,
+    "sha256": "32c91d82c6ea2f23058d958ae7efae7bd1404b63c4e3596890a1106d782210ed"
+  },
+  "benchmark-instructions.md": {
+    "bytes": 3211,
+    "sha256": "7498f1de86e348448478cb6b7f1de2811b6b4dc6117240eb212059352f6c3caf"
+  },
+  "supply.json": {
+    "bytes": 1387,
+    "sha256": "2d62669ea0b03b66c7b156fefb4624104c724cc72d98f1235b387c7d26869ccb"
+  },
+  "same-block-readback.md": {
+    "bytes": 4828,
+    "sha256": "431cc0d2b8dd8c112f9cb4b5bd7c5cd181af220002c35c733e502fd34933b829"
+  },
+  "receiver-results.md": {
+    "bytes": 4876,
+    "sha256": "a2206c86ba41e18773f6c0720965ac49c2e5a9ecb3a4e4e941155532412df2e2"
+  }
+}

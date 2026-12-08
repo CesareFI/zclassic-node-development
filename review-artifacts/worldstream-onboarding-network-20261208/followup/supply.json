@@ -1,0 +1,40 @@
+{
+  "source": "8112019ee18b5404b4e837552518fc1e73e6e063",
+  "binary_sha256": "aebefcef2d6e1102fc6fe7c4e58835ee4f013e538f3ca6c83cce02af07d16c6e",
+  "command": "getsupplyinfo",
+  "utc_receipt": "2026-12-08T09:43:43Z",
+  "observed": {
+    "height": 3309900,
+    "bestblock": "00000bba7bfe991c575002333e8839f67e86bd1ee96d033e5741bb62bda887df",
+    "sapling_root": "3b5483f4acd6dd3eee75a6e5d574c75606e10db95941347f88621c5f921243ca",
+    "transactions": 499729,
+    "utxo_count": 1341045,
+    "scheduled_subsidy_zat": 1051049609375000,
+    "transparent_zat": 1046480137187853,
+    "sprout_zat": 1316412375709,
+    "sprout_monitored": true,
+    "sapling_zat": 3212475963678,
+    "sapling_monitored": true,
+    "circulating_zat": 1051009025527240,
+    "unclaimed_and_burned_zat": 40583847760,
+    "overclaimed_zat": 0,
+    "pools_monitored": true,
+    "conservation_ok": true
+  },
+  "independent": {
+    "height": 3309900,
+    "block_hash": "00000bba7bfe991c575002333e8839f67e86bd1ee96d033e5741bb62bda887df",
+    "scheduled_subsidy_zat": 1051049609375000,
+    "individual_pools_and_sapling_root": "unobserved"
+  },
+  "terminal_boundary": {
+    "event": "finished",
+    "utc": "2026-12-08T10:12:54+00:00",
+    "seconds": 1807.628,
+    "cutoff": "initial_thirty_minute_budget",
+    "node_exit": 0,
+    "max_node_rss_kib": 957368,
+    "terminal_rss_kib": 956316,
+    "disk_bytes": 2083430400
+  }
+}
