@@ -1,0 +1,17 @@
+STATUS node=A-old parent=142 hash=0beb3187f4fc191d93e5bb3029823ad929ea434cb88785d7eaa3d6c2cc728345 next=143 slot=0 votes=19 phase=active
+STATUS node=A-old parent=142 hash=0beb3187f4fc191d93e5bb3029823ad929ea434cb88785d7eaa3d6c2cc728345 next=143 slot=1 votes=18 phase=expired
+FORK parent138=01eaaa1b56a67de998e5f995a49b688913c97508eb7a4e8dd398d9ccb09d8b0a A139=05a015209854f0f97be2b0b7dd34c83332358cf6fb412f0d9a70112be5ae3105 B139=0af60ddac38cd4ebb5c75ecedbdffd5fe9303c1818b2705931443f3b87609e08
+STATUS node=B parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=0 votes=18 phase=expired
+STATUS node=B parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=1 votes=19 phase=active
+CHAINWORK A=000000000000000000000000000000000000000000000000000000000000097f B=0000000000000000000000000000000000000000000000000000000000000990
+STATUS node=A-reorg parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=0 votes=18 phase=expired
+STATUS node=A-reorg parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=1 votes=19 phase=active
+STATUS node=B-winner parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=0 votes=18 phase=expired
+STATUS node=B-winner parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=1 votes=19 phase=active
+STATUS node=A-restart parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=0 votes=18 phase=expired
+STATUS node=A-restart parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=1 votes=19 phase=active
+STATUS node=B-restart parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=0 votes=18 phase=expired
+STATUS node=B-restart parent=143 hash=085289ad297f303dd4f488f398f2c8fba98a91fc2e9f904647b71e3c94b19f0c next=144 slot=1 votes=19 phase=active
+PASS: higher-work branch ballot switch survives restart
+IRONWOOD_REPLAY fork_restart passed
+SUITE VERDICT mode=cold groups_total=1793 groups_ran=1 groups_cached=0 groups_gated=1792 groups_failed=0 self_skips=0 env_unobserved=0 load_flaky=0 toolkey=cc64c8035be5

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 9311,
+    "sha256": "c94e0f27f705d183070e143454652c6d8046c59e48dc0ad72eaca32af0979eae"
+  },
+  {
+    "file": "impact-verdict.json",
+    "bytes": 527,
+    "sha256": "a21f5033d1d397b4f565b9381df5e04df7da60c58d6e258fa360ef5a2605f443"
+  },
+  {
+    "file": "local-fork-verdict.json",
+    "bytes": 254,
+    "sha256": "93812f05e103190efe65608d459fd4b4bfe11e9a847ecaa87b87c307632b6a00"
+  },
+  {
+    "file": "local-fork-extract.txt",
+    "bytes": 2293,
+    "sha256": "0baa407f6eb1593934f74aff63f4a82fa7173a03681702a975fd9e402596f213"
+  }
+]
