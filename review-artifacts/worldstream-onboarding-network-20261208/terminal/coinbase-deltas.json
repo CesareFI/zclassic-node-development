@@ -1,0 +1,68 @@
+{
+  "start": {
+    "height": 3346560,
+    "bestblock": "000006318609c26bc8946c84252e6932941992ad53922f0d65cffdaa840e511b",
+    "sapling_root": "4eb9a79b06052bb913b784f6dba6ed647e6eaa4bb87c892722274cc2d8b6c4fc",
+    "utxo_count": 1342625,
+    "scheduled_subsidy_zat": 1052481640625000,
+    "transparent_zat": 1047358335858202,
+    "sprout_zat": 1316412375709,
+    "sapling_zat": 3766280604116,
+    "circulating_zat": 1052441028838027,
+    "pools_monitored": true,
+    "conservation_ok": true
+  },
+  "end": {
+    "height": 3346563,
+    "bestblock": "00000272d0a647be35b28760d075fbd16ceb5dee2f93faecd2520b31a31d8dcc",
+    "sapling_root": "4eb9a79b06052bb913b784f6dba6ed647e6eaa4bb87c892722274cc2d8b6c4fc",
+    "utxo_count": 1342628,
+    "scheduled_subsidy_zat": 1052481757812500,
+    "transparent_zat": 1047358453045702,
+    "sprout_zat": 1316412375709,
+    "sapling_zat": 3766280604116,
+    "circulating_zat": 1052441146025527,
+    "pools_monitored": true,
+    "conservation_ok": true
+  },
+  "native_delta": {
+    "utxo_count": 3,
+    "scheduled_subsidy_zat": 117187500,
+    "transparent_zat": 117187500,
+    "sprout_zat": 0,
+    "sapling_zat": 0,
+    "circulating_zat": 117187500
+  },
+  "independent_coinbases": [
+    {
+      "height": 3346561,
+      "block_hash": "000006edc77e21930e3e3e9893bf2379004051923d74cf5ab68080847d84cfd8",
+      "coinbase_txid": "a2702634402f48eef81cd1daea793b9e2fe6006469fd3a691f7942491229dcee",
+      "wire_tx_bytes": 138,
+      "transparent_output_count": 1,
+      "transparent_zat": 39062500,
+      "sprout_delta_zat": 0,
+      "sapling_delta_zat": 0
+    },
+    {
+      "height": 3346562,
+      "block_hash": "00000a569e1ba358440b40f40f0a31caf48c213b20adfd60edd1bc254a0e7a98",
+      "coinbase_txid": "744b3663bebda30fd44c2dd43832843dffa79775030c97b6977665c34e502c7a",
+      "wire_tx_bytes": 138,
+      "transparent_output_count": 1,
+      "transparent_zat": 39062500,
+      "sprout_delta_zat": 0,
+      "sapling_delta_zat": 0
+    },
+    {
+      "height": 3346563,
+      "block_hash": "00000272d0a647be35b28760d075fbd16ceb5dee2f93faecd2520b31a31d8dcc",
+      "coinbase_txid": "34bde3794706317b9d2abad9a5b4c68df5c400b8fb61f6a977c672915d76b2fd",
+      "wire_tx_bytes": 138,
+      "transparent_output_count": 1,
+      "transparent_zat": 39062500,
+      "sprout_delta_zat": 0,
+      "sapling_delta_zat": 0
+    }
+  ]
+}

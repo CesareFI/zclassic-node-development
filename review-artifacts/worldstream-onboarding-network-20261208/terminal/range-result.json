@@ -1,0 +1,22 @@
+{
+  "canonical_wire_bytes": 19908009,
+  "duplicate_frames": 0,
+  "elapsed_seconds": 0.589,
+  "expected_base": "00000bba7bfe991c575002333e8839f67e86bd1ee96d033e5741bb62bda887df",
+  "frames": 36693,
+  "full_parent_chain": true,
+  "linked_headers": 36663,
+  "other_or_incomplete_projection": 597,
+  "projected_hash_match": 0,
+  "projected_root_zero": 27830,
+  "projected_rows_found": 28427,
+  "projected_rows_missing": 8236,
+  "public_block_file_bytes": 34662484,
+  "root_only_difference": 27830,
+  "start_hash": "00000272d0a647be35b28760d075fbd16ceb5dee2f93faecd2520b31a31d8dcc",
+  "start_height": 3346563,
+  "stop_hash": "00000bba7bfe991c575002333e8839f67e86bd1ee96d033e5741bb62bda887df",
+  "stop_height": 3309900,
+  "total_header_bytes": 19924299,
+  "wire_root_nonzero": 36663
+}
